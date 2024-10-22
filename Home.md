@@ -1,4 +1,4 @@
-For more information on how to install GeoDMS and load a configuration, look here: https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-0%2C-Install-GeoDMS-GUI-and-setup-a-configuration
+For more information on how to install GeoDMS and load a configuration, look [here](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-0%2C-Install-GeoDMS-GUI-and-setup-a-configuration).
 
 This project's configuration can be downloaded from here: https://github.com/ObjectVision/2BURP/archive/refs/heads/main.zip
 
