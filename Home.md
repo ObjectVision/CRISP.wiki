@@ -6,7 +6,7 @@ This model can be used to disaggregate Built-up area and population projections.
 
 Several settings are available in the `/ModelParameters`, such as the study area. The model is usually run per continent, which can be chosen in the `StudyArea_manually` parameter.  
 
-How to run the model
+### How to run the model
 1. First, choose your study area in the `ModelParameters`. If changed, reload the configuration (alt + r)
 2. Generate pre-processed data in `/SourceData/MakeUnlinkedData`, first run b1 and b2, then reload, generate b3, reload, generate b4 and b5, and reload. 
 3. Now you have all the necessary files. And the actual model can be run. Make sure the `ModelParameter/Use_TempTifFiles` is set to FALSE.
