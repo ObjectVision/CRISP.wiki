@@ -13,3 +13,6 @@ Several settings are available in the `/ModelParameters`, such as the study area
 4. double-click on `/Analysis/Future/Indicators/Prep/Generate_All` to generate all model outcome files and write them to tiff files. This will generate population, built-up, and degree of urbanisation grid files for all decades.
 5. When finished, if you want to analyse the different indicators, it would be efficient to set `ModelParameter/Use_TempTifFiles` to TRUE and reload. Now, the generated TIFF files are used instead of running the model again.
 6. Now, a range of indicators can be assessed in the `/Analysis/Future/Indicators` container.
+
+### Minimum system specifications
+- 
