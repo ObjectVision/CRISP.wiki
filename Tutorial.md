@@ -1,8 +1,11 @@
 With the GeoDMS, the 2Burp project scripts, and a bunch of geographic source data, one can recalculate the global projections for built-up areas and population on a 1km Mollweide projection, and view and adjust the applied calculation rules and chosen parameters. Users can also update source data, such as population projections per UN member state.
 
+### Installing components
 For information on how to install GeoDMS and load a configuration, look [here](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-0%2C-Install-GeoDMS-GUI-and-setup-a-configuration).
 
 The 2Burp project scripts and other configuration files can be downloaded from [here](https://github.com/ObjectVision/2BURP/archive/refs/heads/main.zip).
+
+The required geographic source data ...
 
 ### National projection data.
 The 2Burp model can be used to disaggregate built-up area and population projections. It is set up so that projections per functional area (created in the [NetworkModel_World repo](https://github.com/ObjectVision/NetworkModel_World) ) are read in from a Comma Separated Values (CSV) file, which can be found in `/SourceData/Claims/Read_CSV`.
@@ -18,5 +21,5 @@ Several settings are available in the `/ModelParameters`, such as the study area
 5. When finished, if you want to analyse the different indicators, it would be efficient to set `ModelParameter/Use_TempTifFiles` to TRUE and reload. Now, the generated TIFF files are used instead of running the model again.
 6. Now, a range of indicators can be assessed in the `/Analysis/Future/Indicators` container.
 
-### Minimum system specifications
-- 
+### Hardware requirements
+- The GeoDMS and it's models run on Windows 10 or later versions. The 2Burp model, when used to project per continent, requires 128 GB on RAM memory. Futhrermore, to download and keep Sourcedata and store (intermediate) results, a HD or SSD with at least 1TB free space is required.
