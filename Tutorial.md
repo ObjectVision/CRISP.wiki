@@ -22,4 +22,6 @@ Several settings are available in the `/ModelParameters`, such as the study area
 6. Now, a range of indicators can be assessed in the `/Analysis/Future/Indicators` container.
 
 ### Hardware requirements
-- The GeoDMS and it's models run on Windows 10 or later versions. The 2Burp model, when used to project per continent, requires 128 GB on RAM memory. Futhrermore, to download and keep Sourcedata and store (intermediate) results, a HD or SSD with at least 1TB free space is required.
+- The GeoDMS and it's models run on Windows 10 or later versions.
+- The 2Burp model, when used to project per continent, requires 128 GB on RAM memory. 
+- To download and keep SourceData and store (intermediate) results, a HD or SSD with at least 1TB free space is required.
