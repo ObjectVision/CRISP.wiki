@@ -1,12 +1,14 @@
-For more information on how to install GeoDMS and load a configuration, look [here](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-0%2C-Install-GeoDMS-GUI-and-setup-a-configuration).
+With the GeoDMS, the 2Burp project scripts, and a bunch of geographic source data, one can recalculate the global projections for built-up areas and population on a 1km Mollweide projection, and view and adjust the applied calculation rules and chosen parameters. Users can also update source data, such as population projections per UN member state.
 
-This project's configuration can be downloaded from [here](https://github.com/ObjectVision/2BURP/archive/refs/heads/main.zip).
+For information on how to install GeoDMS and load a configuration, look [here](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-0%2C-Install-GeoDMS-GUI-and-setup-a-configuration).
 
-This model can be used to disaggregate built-up area and population projections. It is set up so that projections per functional area (created in the [NetworkModel_World repo](https://github.com/ObjectVision/NetworkModel_World) ) are read in from a CSV, which can be found in `/SourceData/Claims/Read_CSV`.
+The 2Burp project scripts and other configuration files can be downloaded from [here](https://github.com/ObjectVision/2BURP/archive/refs/heads/main.zip).
 
+### National projection data.
+The 2Burp model can be used to disaggregate built-up area and population projections. It is set up so that projections per functional area (created in the [NetworkModel_World repo](https://github.com/ObjectVision/NetworkModel_World) ) are read in from a Comma Separated Values (CSV) file, which can be found in `/SourceData/Claims/Read_CSV`.
+
+### Model Configuration
 Several settings are available in the `/ModelParameters`, such as the study area. The model is usually run per continent, which can be chosen in the `StudyArea_manually` parameter.  
-
-[[Tutorial]]
 
 ### How to run the model
 1. First, choose your study area in the `ModelParameters`. If changed, reload the configuration (alt + r)
