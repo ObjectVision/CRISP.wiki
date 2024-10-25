@@ -24,11 +24,15 @@ Several settings are available in the `/ModelParameters`, such as the study area
 ### How to run the model
 1. First, choose your study area in the `ModelParameters`. If changed, reload the configuration (alt + r)
 ![image](https://github.com/user-attachments/assets/7c76bd4c-b8a9-4f09-82c5-da14757038fd)
+
 2. Generate pre-processed data in `/SourceData/MakeUnlinkedData`; first run b1 and b2, then reload, generate b3, reload, generate b4 and b5, and reload.
 ![image](https://github.com/user-attachments/assets/a43f6b51-248b-47a3-beed-eaa7b539b3c4)
+
 3. Now you have all the necessary files. And the actual model can be run. Make sure the `ModelParameter/Use_TempTifFiles` is set to FALSE.
 ![image](https://github.com/user-attachments/assets/b02c5dd7-4a98-49e2-8331-dad03ffb652a)
 4. double-click `/Analysis/Future/Indicators/Prep/Generate_All` to generate all model outcome files and write them to tiff files. This will generate population, built-up, and degree of urbanisation grid files for all decades.
+![image](https://github.com/user-attachments/assets/b3667a67-3c12-4ada-811d-4597485084e1)
+
 5. When finished, if you want to analyse the different indicators, it would be efficient to set `ModelParameter/Use_TempTifFiles` to TRUE and reload. The generated TIFF files are now used instead of running the model again.
 6. The `/Analysis/Future/Indicators` container can assess a range of indicators.
 
