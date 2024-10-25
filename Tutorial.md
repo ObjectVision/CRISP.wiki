@@ -1,27 +1,30 @@
 With the GeoDMS, the 2BURP project scripts, and geographic source data, one can recalculate the global projections for built-up areas and population on a 1km Mollweide projection and view and adjust the applied calculation rules and chosen parameters. Users can also update source data, such as population projections per UN member state.
 
-### Installing components
-We recommend to use the [GeoDMS 15.10.2](https://github.com/ObjectVision/GeoDMS/releases/tag/v15.10.2) version. For information on how to install GeoDMS and load a configuration, look [here](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-0%2C-Install-GeoDMS-GUI-and-setup-a-configuration).
+# Installing components
 
-For cloning the 2BURP project scripts and other configuration files, type in a git command
+### We recommend to use the [GeoDMS 15.10.2](https://github.com/ObjectVision/GeoDMS/releases/tag/v15.10.2) version. 
+
+For information on how to install GeoDMS and load a configuration, look [here](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-0%2C-Install-GeoDMS-GUI-and-setup-a-configuration).
+
+### For cloning the 2BURP project scripts and other configuration files, type in a git command
 ```
 git clone https://github.com/ObjectVision/2BURP.git
 ```
 Or use a Git browser such as TortoiseGit and clone the repository using the same link.
 Or download the project in a .zip from [here](https://github.com/ObjectVision/2BURP/archive/refs/heads/main.zip).
 
-The required geographic source data can be downloaded from [[here]]. Note that the source data is quite large.
+### The required geographic source data can be downloaded from [[here]]. Note that the source data is quite large.
 
-### National projection data.
+# National projection data.
 The 2BURP model can be used to disaggregate built-up area and population projections. It is set up so that projections per functional area, created in the [NetworkModel_World repo](https://github.com/ObjectVision/NetworkModel_World), are read in from a Comma Separated Values (CSV) file, which can be found in `/SourceData/Claims/Read_CSV`.
 
-### Model Configuration
+# Model Configuration
 Several settings are available in the `/ModelParameters`, such as the study area. The model is usually run per continent, which can be chosen in the `StudyArea_manually` parameter.  
 
 ![image](https://github.com/user-attachments/assets/fb1478cb-e39c-4d0b-bc2c-10aa06445a69)
 
 
-### How to run the model
+# How to run the model
 1. First, choose your study area in the `ModelParameters`. If changed, reload the configuration (alt + r)
 ![image](https://github.com/user-attachments/assets/7c76bd4c-b8a9-4f09-82c5-da14757038fd)
 
@@ -36,7 +39,7 @@ Several settings are available in the `/ModelParameters`, such as the study area
 5. When finished, if you want to analyse the different indicators, it would be efficient to set `ModelParameter/Use_TempTifFiles` to TRUE and reload. The generated TIFF files are now used instead of running the model again.
 6. The `/Analysis/Future/Indicators` container can assess a range of indicators.
 
-### Hardware requirements
+# Hardware requirements
 - [GeoDMS 15.10.2](https://github.com/ObjectVision/GeoDMS/releases/tag/v15.10.2) and its models run on Windows 10 or later versions.
 - The 2BURP model, when used to project per continent, requires at least 64GB of RAM. 
 - To download and keep SourceData and store (intermediate) results, an HDD or SSD with at least 1TB free space is required.
