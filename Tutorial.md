@@ -18,14 +18,13 @@ Or download the project in a .zip from [here](https://github.com/ObjectVision/2B
 ### Source Data
 The required geographic source data can be downloaded from [[here]]. Note that the source data is quite large.
 
-# National projection data.
-The 2BURP model can be used to disaggregate built-up area and population projections. It is set up so that projections per functional area, created in the [NetworkModel_World repo](https://github.com/ObjectVision/NetworkModel_World), are read in from a Comma Separated Values (CSV) file, which can be found in `/SourceData/Claims/Read_CSV`.
-
 # Model Configuration
 Several settings are available in the `/ModelParameters`, such as the study area. The model is usually run per continent, which can be chosen in the `StudyArea_manually` parameter.  
 
 ![image](https://github.com/user-attachments/assets/fb1478cb-e39c-4d0b-bc2c-10aa06445a69)
 
+# National projection data.
+The 2BURP model can be used to disaggregate built-up area and population projections. It is set up so that projections per functional area, created in the [NetworkModel_World repo](https://github.com/ObjectVision/NetworkModel_World), are read in from a Comma Separated Values (CSV) file, which can be found in `/SourceData/Claims/Read_CSV`.
 
 # How to run the model
 1. First, choose your study area in the `ModelParameters`. If changed, reload the configuration (alt + r)
