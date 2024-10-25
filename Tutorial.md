@@ -3,7 +3,11 @@ With the GeoDMS, the 2Burp project scripts, and a bunch of geographic source dat
 ### Installing components
 [GeoDMS 15.10.2](https://github.com/ObjectVision/GeoDMS/releases/tag/v15.10.2). For information on how to install GeoDMS and load a configuration, look [here](https://github.com/ObjectVision/GeoDMS_Academy/wiki/Module-0%2C-Install-GeoDMS-GUI-and-setup-a-configuration).
 
-The 2Burp project scripts and other configuration files can be downloaded from [here](https://github.com/ObjectVision/2BURP/archive/refs/heads/main.zip).
+For cloning the 2Burp project scripts and other configuration files, type
+```
+git clone https://github.com/ObjectVision/2BURP.git
+```
+or download them in a .zip from [here](https://github.com/ObjectVision/2BURP/archive/refs/heads/main.zip).
 
 The required geographic source data (link to sourcedrive to be added here)
 
