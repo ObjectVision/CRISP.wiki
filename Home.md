@@ -5,3 +5,5 @@ The Joint Research Centre (JRC) of the European Commission wanted to develop pro
 ## How to use the model
 For detailed instructions on how to obtain the model, set it up, and run it. See our [[tutorial]] page.
 
+## How does the model work?
+The [[model mechanics]] section describes the model's inner workings in more detail.
