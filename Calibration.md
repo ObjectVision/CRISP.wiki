@@ -1,4 +1,4 @@
-# Calibration factors
+## Calibration factors
 
 - BU_RES_2000: Built-up area per cell in the year 2000
 - BU_RES_2020: Built-up area per cell in the year 2020
@@ -18,4 +18,24 @@ Distance to coastline: This is a coastline data set obtained from Katarzyna Goch
 Distance to lakes: data from the Global Lakes and Wetlands Database (GLWD) at grid level 3, distance calculated in GeoDMS.
 Distance to major roads: roads from the GRIP4 database. Road classes 1, 2, and 3 are major. The distance calculation is done in GeoDMS.
 - Distance to secondary roads: roads from GRIP4 database. Road classes 4 and 5 are secondary. The distance calculation is done in GeoDMS.
-- Accessibility to villages, town, and cities: this took more effort in this project and therefore explained in more detail in the following section.
+Accessibility to villages, towns, and cities: This took more effort in this project and is therefore explained in more detail in the following section.
+
+
+## Accessibility to villages, towns, and cities
+For the composition of suitability factors related to accessibility to existing and future settlements, it has been decided not to depend too much on existing infrastructure. However, we consider geophysical characteristics such as terrain roughness, elevation, and water. Therefore, we have updated and applied the griddist function to:
+
+- Take into account the latitude-specific aspect ratio of lat-long rasters.
+- Allow the specification of a maximum impedance to prevent calculating more than necessary.
+- Allow for the use of zones and a zonal boundary impedance specification.
+
+See the item: `costsgrid_zonal_untiled_maximp_latitude_specific` in the 
+
+containers `Preprocessing/GridDist/AccessGrid_grid/x`
+Where x in { villages, towns, cities }
+
+The used impedance raster is defined at 
+
+`Preprocessing/GridDists/Grid/impedance_all`
+
+Which includes factors for elevation, slope, and water surfaces.
+
