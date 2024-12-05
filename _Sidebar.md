@@ -1,2 +1,3 @@
-- [[Home]]
+- [[About the model|Home]]
 - [[Model mechanics]]
+- [[Tutorial]]
