@@ -1,0 +1,8 @@
+The principal aim is to forecast the population per grid cell through to the year 2100, commencing with modelling built-up areas and subsequently populating these areas based on suitability scores alongside local, regional, and temporal constraints.
+
+## Distributing built-up area
+This extension can be allocated to cells subject to local and temporal limitations to distribute the regional increment of built-up area (the difference between the baseline and forecasted states). Marcello Schiavina empirically establishes these limitations and prescribes the maximal increase per time step in the proportion of built-up area per cell, contingent on whether a cell represents a local maximum, is devoid of built-up area or has reached saturation. The difference between the maximal permitted built-up area in a time step, and the initial level denotes the potential addition to a cell. The most appropriate cells for the allocated built-up area are determined through logistic regression analysis conducted by the Vrije Universiteit Amsterdam, described in this study as the calibration. The resultant coefficients for each influencing factor are amalgamated with the geographical data of these factors to produce a probability map that delineates the likelihood of the presence of built-up areas.
+
+These three components—the additional regional claims, potential additions per cell, and suitability scores per cell—are employed to derive a demarcation line that segregates the cells according to their suitability, ensuring that the potential increase in built-up area in the more suitable cells provides ample space to satisfy the regional claims.
+
+
