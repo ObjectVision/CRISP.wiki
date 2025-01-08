@@ -1,3 +1,5 @@
+Calibration is meant here as the process of fitting a statistical model that best describes the likeliness that a grid cell is built-upon. The results of calibration are used to describe the locational suitability of a grid cell for urban development. The calibration process has been performed by means of a logit model using the [AutoGLM](https://github.com/BPJandree/AutoGLM) package. This model describes the presence of at least 2.5% built-up land in a grid cell, so that any grid cell with 2.5% built-up land have the value one, and all grid cells with less than 2.5% built-up land have the value zero. An elaborate discussion of the calibration process and choices can be found [here](https://research.vu.nl/en/publications/calibration-of-the-2burp-model-a-global-assessment-of-local-built).
+
 ## Calibration factors
 
 - BU_RES_2000: Built-up area per cell in the year 2000
