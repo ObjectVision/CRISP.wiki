@@ -28,7 +28,7 @@ For the composition of suitability factors related to accessibility to existing 
 
 Two approaches have been developed to compute these weighted costs. The currently implemented version creates an explicit network that connects every grid cell to its 8 neighbours. GeoDMS's `impedance_table' function is subsequently used to get a cost estimate to reach the closest set of destination points, if any destination is within cutoff distance. 
 
-The used network definition is given in `/Preprocessing/Calculate_GridDistances/Network'. Results with historical settlements can be found in `/Preprocessing/GridDistances/[Y____]/get_Grid_Costs_netw'
+The used network definition is given in `/Preprocessing/Calculate_GridDistances/Network` . Results with historical settlements can be found in `/Preprocessing/GridDistances/[Y____]/get_Grid_Costs_netw`
 
 An alternative specification has been developed as well, which depends on grid-based distance search instead. To do this, an extended version of the griddistance operator has been implemented in GeoDMS. This version:
 - Takes into account the latitude-specific aspect ratio of lat-long rasters.
