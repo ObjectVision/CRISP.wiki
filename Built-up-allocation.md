@@ -47,6 +47,6 @@ The moving-up probability tends to shift development outwards to urban fringes, 
 The final probability for the built-up area is then calculated by multiplying the initial probability, the ET value, and the probability balancing factor.
 
 ### Allocation procedure
-The final probability for built-up area is subsequently used as a proxy to disperse the remaining regional claims. The regional claim is subsequently mapped dasymetrically using a weighted `scalesum()` operation in `/Analysis/Future/Allocate_Builtup/[Y____]/NewState/new_BuiltUp_area_raw'
+The final probability for built-up area is subsequently used as a proxy to disperse the remaining regional claims. The regional claim is subsequently mapped dasymetrically using a weighted `scalesum()` operation in `/Analysis/Future/Allocate_Builtup/[Y____]/NewState/new_BuiltUp_area_raw`
 
 
