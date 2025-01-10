@@ -21,7 +21,7 @@ The required geographic source data can be downloaded from [here](https://surfdr
 # Model Configuration
 Several settings are available in the `/ModelParameters`, such as the study area. The model is usually run per continent, which can be chosen in the `StudyArea_manually` parameter.  
 
-![image](https://github.com/user-attachments/assets/fb1478cb-e39c-4d0b-bc2c-10aa06445a69)
+![image](https://github.com/user-attachments/assets/9e5fb411-60ee-48d3-a45f-ed83f5d71de2)
 
 # National projection data.
 The 2BURP model can be used to disaggregate built-up area and population projections. It is set up so that projections per functional area, created in the [NetworkModel_World repo](https://github.com/ObjectVision/NetworkModel_World), are read in from a Comma Separated Values (CSV) file, which can be found in `/SourceData/Claims/Read_CSV`.
