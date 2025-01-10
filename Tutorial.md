@@ -35,15 +35,15 @@ The 2BURP model can be used to disaggregate built-up area and population project
 
 ![image](https://github.com/user-attachments/assets/eec86bae-e313-4df1-8ab3-8c9c2523b5fd)
 
-3. When this process has been repeated a number of times, the d1_Allocation button will become available in the CreateFiles folder. And the actual model can be run. Make sure the `ModelParameter/Use_TempTifFiles` is set to FALSE.
+3. When this process has been repeated a number of times, the d1_Allocation button will become available in the CreateFiles folder. And the actual model can be run. Make sure the `ModelParameter/Use_TempTifFiles_manually` is set to FALSE.
 
-![image](https://github.com/user-attachments/assets/b02c5dd7-4a98-49e2-8331-dad03ffb652a)
+![image](https://github.com/user-attachments/assets/92184e02-74f6-4a31-8f7c-0c3dcd95d81b)
 
-4. double-click `/SourceData/MakeUnlinkedData/CreateFiles/d1_Allocation` `/Analysis/Future/Store_Results/Generate_All` to generate all model outcome files and write them to tiff files. This will generate population, built-up, and degree of urbanisation grid files for all decades.
+4. double-click `/SourceData/MakeUnlinkedData/CreateFiles/d1_Allocation` or `/Analysis/Future/Store_Results/Generate_All` to generate all model outcome files and write them to tiff files. This will generate population, built-up, and degree of urbanisation grid files for all decades. The buttons in both locations start the same calculations.
 
-![image](https://github.com/user-attachments/assets/b3667a67-3c12-4ada-811d-4597485084e1)
+![image](https://github.com/user-attachments/assets/76ec1403-ca4d-470b-8cc6-929c8fdd1258)
 
-5. When finished, if you want to analyse the different indicators, it would be efficient to set `ModelParameter/Use_TempTifFiles` to TRUE and reload. The generated TIFF files are now used instead of running the model again.
+5. When finished, if you want to analyse the different indicators, it would be efficient to set `ModelParameter/Use_TempTifFiles_manually` to TRUE and reload. The generated TIFF files are now used instead of running the model again.
 6. The `/Analysis/Future/Indicators` container can assess a range of indicators.
 
 # Hardware requirements
