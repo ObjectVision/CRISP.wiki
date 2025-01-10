@@ -31,15 +31,15 @@ The 2BURP model can be used to disaggregate built-up area and population project
 
 ![image](https://github.com/user-attachments/assets/7c76bd4c-b8a9-4f09-82c5-da14757038fd)
 
-2. Generate pre-processed data in `/SourceData/MakeUnlinkedData`; first run a1, reload, then a2, reload and then b1 and b2, reload, generate b3, reload, generate b4 and b5, and reload.
+2. Generate pre-processed data in `/SourceData/MakeUnlinkedData/CreateFiles`. The MakeUnlinkedData location manages buttons by which pre-processed data can be created or recreated. The CreateFiles container shows all buttons for which pre-processed data can be generated, given prior dependencies. To generate the requisite pre-processed data, double click any items that are available in the CreateFiles container. When all items are ready (the screen will show 'True' for every parameter), reload the configuration (alt + r)
 
-![image](https://github.com/user-attachments/assets/80fa5a01-43bb-4da3-82b7-2b07c11539b2)
+![image](https://github.com/user-attachments/assets/eec86bae-e313-4df1-8ab3-8c9c2523b5fd)
 
-3. Now you have all the necessary files. And the actual model can be run. Make sure the `ModelParameter/Use_TempTifFiles` is set to FALSE.
+3. When this process has been repeated a number of times, the d1_Allocation button will become available in the CreateFiles folder. And the actual model can be run. Make sure the `ModelParameter/Use_TempTifFiles` is set to FALSE.
 
 ![image](https://github.com/user-attachments/assets/b02c5dd7-4a98-49e2-8331-dad03ffb652a)
 
-4. double-click `/Analysis/Future/Indicators/Prep/Generate_All` to generate all model outcome files and write them to tiff files. This will generate population, built-up, and degree of urbanisation grid files for all decades.
+4. double-click `/SourceData/MakeUnlinkedData/CreateFiles/d1_Allocation` `/Analysis/Future/Store_Results/Generate_All` to generate all model outcome files and write them to tiff files. This will generate population, built-up, and degree of urbanisation grid files for all decades.
 
 ![image](https://github.com/user-attachments/assets/b3667a67-3c12-4ada-811d-4597485084e1)
 
