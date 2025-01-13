@@ -10,3 +10,75 @@ Additionally, during this project phase, we resolved several other technical cha
 Marcello Schiavina calculated the projected subnational built-up land and population into the functional areas developed in Task 2.1. He provided these projections in an Excel sheet, which was then imported into the 2BURP model as claims (Figure 2). 
 
 These claim tables were then attached to geographical data of the functional areas to be used in the model and cast into relevant metric units (Figure 3). 
+
+## Final subnational units set generation
+Subnational units were created following the [Functional Rural Area](https://publications.jrc.ec.europa.eu/repository/handle/JRC135599) process. But only catchment areas were generated for settlements with at least 50,000 inhabitants that are the biggest in a 30 minute drive. Four levels of functional areas were generated. Results from these sets were chosen per country to limit the number of subdivisions in very populous countries, while ensuring that geographically very large countries with limited population are divided in multiple subnational units. The following criteria were used and selected: 
+
+- 2M inhabitants target population, 120 minutes minimum, 240 minutes maximum driving time (used for 163 countries).
+- 4M inhabitants target population, 120 minutes minimum, 480 minutes maximum driving time (used for 54 countries, namely MAR, AFG, AGO, ARG, ARUS, AUS, BGD, CAN, CHL, CIV, CMR, COD, COL, DEU, DZA, EGY, ERUS, ESP, ETH, FRA, GBR, GHA, IDN, IRN, IRQ, ITA, JPN, KAZ, KEN, KOR, MDG, MEX, MMR, MOZ, MYS, NGA, NOR, PAK, PER, PHL, POL, SAU, SDN, THA, TUR, TZA, UGA, UKR, USA, UZB, VEN, VNM, YEM, ZAF).
+- 4M inhabitants target population, 120 minutes minimum, 240 minutes maximum driving time (used for 17 countries, namely BLR, BOL, MLI, MRT, NER, NPL, NZL, PNG, PRK, ROU, SEN, SOM, SSD, SWE, TCD, TKM, ZMB).
+- 4M inhabitants target population, 240 minutes minimum, 480 minutes maximum driving time (used for 3 countries, namely BRA, CHN, IND).
+
+Five small countries with less than 2M inhabitants consisted of multiple, relatively small functional areas. These countries were COM, CPV, GNQ, LVA and ESH. The functional areas in these countries were grouped into single functional areas per country.
+
+Finally, the functional area algorithm occasionally yielded erratic geographies and implausible exclaves, typically in low-density areas with capricious shorelines, islands and navigated rivers. Where the algorithm created such distortions, functional area boundaries have been adjusted manually. This has been done in the Amazon estuary in Brazil and the border of MEX and GTM. Similar adjustments have been made to the surroundings of Ouésso, Congo; the southern tip of the CAR; the northeastern border of ZAF with eSwatini; areas in SEN; MRT; MAR. This has also affected areas in Bangladesh and India. In addition, a number of very small functional areas in Bangladesh and India have been merged with larger surrounding functional areas.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
