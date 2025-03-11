@@ -3,6 +3,6 @@
   - [[Define subnational units for projections]]
   - [[Calibration]]
   - [[Built-up allocation]]
-      - [[Expected top-ups]]
+      - [[Dynamic expected top-ups]]
   - [[Population allocation]]
 - [[Tutorial]]
