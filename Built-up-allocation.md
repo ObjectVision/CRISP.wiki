@@ -47,8 +47,8 @@ _Figure 1 Exemplary suitability map_
 ![image](https://github.com/user-attachments/assets/ae0713a0-c513-4017-89c8-e72cce1b4730)
 
 The raw suitabilities for built-up land are calculated in `/Analysis/Future/Allocate_Builtup/[YEAR]/Suitability/Calc`. Whether these results are recalculated in a model run depends on a model parameter setting. This model parameter can be adjusted as an environment variable when running the model as a batch, or defaults to a value through `/ModelParameters/Use_TempTifFiles_manually`.
-* If `/ModelParameters/Use_TempTifFiles' is FALSE, the model will use the results in `/Analysis/Future/Allocate_Builtup/[YEAR]/Suitability/Write_Calc` and simultaneously store them on the hard drive. This guarantees that the suitability results are consistent with all other model assumptions.
-* If `/ModelParameters/Use_TempTifFiles' is TRUE, the model will read already present suitability results from the hard drive. This is much faster.
+* If `/ModelParameters/Use_TempTifFiles` is FALSE, the model will use the results in `/Analysis/Future/Allocate_Builtup/[YEAR]/Suitability/Write_Calc` and simultaneously store them on the hard drive. This guarantees that the suitability results are consistent with all other model assumptions.
+* If `/ModelParameters/Use_TempTifFiles` is TRUE, the model will read already present suitability results from the hard drive. This is much faster.
 
 ### Balancing factor
 As noted before, the statistical value distribution of built-up land is remarkably resilient, and somewhat resembles a power-law distribution. To establish this, built-up fractions from GHSL have been binned into 1%-wide classes in 2000 and 2020, and subsequently plotted for the six continents accounted for (see Figure 2).
