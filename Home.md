@@ -14,7 +14,7 @@ Built-up is downscaled using functions based on empirically observed built-up pr
 
 This is done by a linear downscaling of additional land over a grid map of values that combines the locational suitability of every grid cell, a balancing factor, and the expected additional built-up given the prior level of built-up development in the grid cell. Locational suitability is described as a logit probability that is estimated using [[calibration]] routines. Expected additional built-up is described through ET-functions ('Expected Top-ups') that in turn were estimated from historical decennial built-up development. 
 
-**Modelling population**<br>
+**[[Population allocation]]**<br>
 Population is defined as a discrete number of people, without discerning sex or age. Population changes are modelled with universal rules across the entire territory. Global ground-truth population data are unavailable so a statistical model of population change is unobtainable. By necessity, the implemented rules, therefore, reflect coarse assumptions on how population relates to suitabilities for built-up development and responds to additional built-up land. Expected exogenous population changes are thus downscaled using modelled built-up changes as a support variable. In addition to population changes, a parametrized share of the region's population is re-allocated by the model to model internal migration. The population model consists of three steps: 
 1) first, a population pool is formed that represents all people that are allocated in one iteration a region; then,
 2) part of the population from that pool is allocated to new built-up development; and finally, 
