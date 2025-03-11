@@ -78,9 +78,19 @@ To include this in the overall modelling framework, Expected Top-ups (ET) factor
 
 The methods to generate study-area specific transition matrices are available in `/sourcedata/Builtup/percentage_matrix`. The currently implemented ET values are available in `/Classifications/AllShares` and unioned to a generic matrix in `/Classifications/Shares_Per_Continent/Moving_up_probability`. ETs are computed iteratively in e.g. `/Analysis/Future/Allocate_Builtup/[YEAR]/Suitability/Expected_increase`, and multiplied with suitabilities and the balancing factor discussed below in `/Analysis/Future/Allocate_Builtup/[YEAR]/Suitability/FinalProb`. The algorithm foresees an optional weighting of ET values, by which ETs in a territory are weighted with the available space in the territory. This leads to relatively more transitions towards high built-up fractions in regions with limited space availability. The weighting approach is coded in `/Analysis/Future/Allocate_Builtup/[YEAR]/Suitability/Dynamic_Expected_increase`.
 
-The final proxy by which additional built-up area is downscaled is then finally calculated by multiplying the initial probability from calibration, the suitability rebalancing factor, and the ET value.
+The final proxy by which additional built-up area is downscaled is then finally calculated by multiplying the initial probability from calibration, the suitability rebalancing factor, and the ET value. The distributional results of this multiplication are given in Figure 5 for Nicaragua as a graph. This graph shows that the combination of locational suitabilities, rebalancing and ETs create a rich pattern of outcomes with particularly strong variation in low development classes where ETs are high and locational suitability varies considerably.
+
+_Figure 5 Distribution of the proxy variable used for downscaling built-up in Nicaragua_
+![image](https://github.com/user-attachments/assets/ab5ae9b1-05ef-4fb2-a940-94dc744dd164)
 
 ### Allocation procedure
-The final probability for built-up area is subsequently used as a proxy to disperse the remaining regional claims. The regional claim is subsequently mapped dasymetrically using a weighted `scalesum()` operation in `/Analysis/Future/Allocate_Builtup/[YEAR]/NewState/new_BuiltUp_area_raw`
+The final probability for built-up area is subsequently used as a proxy to disperse the remaining regional claims. The regional claim is subsequently mapped dasymetrically using a weighted `scalesum()` operation in `/Analysis/Future/Allocate_Builtup/[YEAR]/NewState/new_BuiltUp_area_raw`. The result of this downscaling is shown graphically and geographically in Figure 6 for the case of Nicaragua.
+
+_Figure 6 Exemplary built-up allocation results for Nicaragua_
+
+![image](https://github.com/user-attachments/assets/85c1d792-8924-4c7b-bf8e-bc468f2755a8)
+![image](https://github.com/user-attachments/assets/aa6b0b5c-6eba-4294-b6fd-69ffacaa7191)
+
+
 
 
