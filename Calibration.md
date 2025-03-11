@@ -28,7 +28,7 @@ Distance to major roads: roads from the GRIP4 database. Road classes 1, 2, and 3
 
 For the composition of suitability factors related to accessibility to existing and future settlements, it has been decided not to depend too much on data describing existing transport infrastructure. Instead we rely on abstract travel costs that are computed as the weighted cost-distance to a specific destination. In case of a flat domestic plain, these costs are roughly equivalent to Euclidean distance. Weights are applied to overcome slopes, waterbodies, high elevations and national boundaries, with the value of weights inspired by the JRC's [global accessibility map](https://forobs.jrc.ec.europa.eu/gam/sources). 
 
-Two approaches have been developed to compute these weighted costs. The currently implemented version creates an explicit network that connects every grid cell to its 8 neighbours. GeoDMS's `impedance_table' function is subsequently used to get a cost estimate to reach the closest set of destination points, if any destination is within cutoff distance. 
+Two approaches have been developed to compute these weighted costs. The currently implemented version creates an explicit network that connects every grid cell to its 8 neighbours. GeoDMS's `impedance_table()` function is subsequently used to get a cost estimate to reach the closest set of destination points, if any destination is within cutoff distance. 
 
 The used network definition is given in `/Preprocessing/Calculate_GridDistances/Network` . Results with historical settlements can be found in `/Preprocessing/GridDistances/[Y____]/get_Grid_Costs_netw`
 
