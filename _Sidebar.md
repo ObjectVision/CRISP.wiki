@@ -4,6 +4,5 @@
   - [[Calibration]]
   - [[Built-up allocation]]
       - [[Expected top-ups]]
-
   - [[Population allocation]]
 - [[Tutorial]]
