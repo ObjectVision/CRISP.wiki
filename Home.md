@@ -5,7 +5,7 @@ The Joint Research Centre (JRC) of the European Commission wanted to develop pro
 ## How does the model work?
 The model downscales exogenously defined additional built-up land and population change on 1km2 grid cells globally. In the reference application, the exogenous inputs are defined for a custom set of regional boundaries that are called 'functional areas'. Grid cells are included that are maximally 5km away from any grid cell that contains some built-up development in 2020, that are within country borders, and that are not fully covered by water or ice. 
 
-**[[Modelling built-up]]**<br>
+**[[Built-up allocation]]**<br>
 Built-up is downscaled using functions based on empirically observed built-up presence and built-up development. Built-up is defined as the fraction of land covered by buildings; building heights are not taken into account. The approach to model built-up development is based on four premises: 
 1) mirroring GHSL assumptions, built-up fractions cannot be reduced, so that only additional built-up fractions are distributed; 
 2) locations differ in suitability, and more suitable locations are more likely to receive additional built-up; 
