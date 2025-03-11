@@ -5,7 +5,7 @@ The Joint Research Centre (JRC) of the European Commission wanted to develop pro
 ## How does the model work?
 The model downscales exogenously defined additional built-up land and population change on 1km2 grid cells globally. In the reference application, the exogenous inputs are defined for a custom set of regional boundaries that are called 'functional areas'. Grid cells are included that are maximally 5km away from any grid cell that contains some built-up development in 2020, that are within country borders, and that are not fully covered by water or ice. 
 
-**Modelling built-up**
+**Modelling built-up**<br>
 Built-up is downscaled using functions based on empirically observed built-up presence and built-up development. Built-up is defined as the fraction of land covered by buildings; building heights are not taken into account. The approach to model built-up development is based on four premises: 
 1) mirroring GHSL assumptions, built-up fractions cannot be reduced, so that only additional built-up fractions are distributed; 
 2) locations differ in suitability, and more suitable locations are more likely to receive additional built-up; 
@@ -14,7 +14,7 @@ Built-up is downscaled using functions based on empirically observed built-up pr
 
 This is done by a linear downscaling of additional land over a grid map of values that combines the locational suitability of every grid cell, a balancing factor, and the expected additional built-up given the prior level of built-up development in the grid cell. Locational suitability is described as a logit probability that is estimated using calibration routines. Expected additional built-up is described through ET-functions ('Expected Top-ups') that in turn were estimated from historical decennial built-up development. 
 
-**Modelling population**
+**Modelling population**<br>
 Population is defined as a discrete number of people, without discerning sex or age. Population changes are modelled with universal rules across the entire territory. Global ground-truth population data are unavailable so a statistical model of population change is unobtainable. By necessity, the implemented rules, therefore, reflect coarse assumptions on how population relates to suitabilities for built-up development and responds to additional built-up land. Expected exogenous population changes are thus downscaled using modelled built-up changes as a support variable. In addition to population changes, a parametrized share of the region's population is re-allocated by the model to model internal migration. The population model consists of three steps: 
 1) first, a population pool is formed that represents all people that are allocated in one iteration a region; then,
 2) part of the population from that pool is allocated to new built-up development; and finally, 
