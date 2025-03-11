@@ -43,15 +43,17 @@ Note: for the most recent calibration results, please refer to the repository or
 
 From these results follows that built-up presence is for instance more likely with more people in the direct neighbourhood (described by ln_PopulationDensity_2000_8dir), less likely farther from the coast (Distance2Coastline), and less likely in locations with steep slopes (slope). Comprehensive suitability results for Nicaragua are shown in the picture below: 
 
-_Figure 1 Exemplary suitability map
+_Figure 1 Exemplary suitability map_
 ![image](https://github.com/user-attachments/assets/ae0713a0-c513-4017-89c8-e72cce1b4730)
 
-
+The raw suitabilities for built-up land are calculated in `/Analysis/Future/Allocate_Builtup/[YEAR]/Suitability/Calc`. Whether these results are recalculated in a model run depends on a model parameter setting. This model parameter can be adjusted as an environment variable when running the model as a batch, or defaults to a value through `/ModelParameters/Use_TempTifFiles_manually`.
+* If `/ModelParameters/Use_TempTifFiles' is FALSE, the model will use the results in `/Analysis/Future/Allocate_Builtup/[YEAR]/Suitability/Write_Calc` and simultaneously store them on the hard drive. This guarantees that the suitability results are consistent with all other model assumptions.
+* If `/ModelParameters/Use_TempTifFiles' is TRUE, the model will read already present suitability results from the hard drive. This is much faster.
 
 ### Balancing factor
 As noted before, the statistical value distribution of built-up land is remarkably resilient, and somewhat resembles a power-law distribution. To establish this, built-up fractions from GHSL have been binned into 1%-wide classes in 2000 and 2020, and subsequently plotted for the six continents accounted for (see Figure 2).
 
-_Figure 2 Density plots of built-up development by 1% built-up class
+_Figure 2 Density plots of built-up development by 1% built-up class_
 ![image](https://github.com/user-attachments/assets/7adb41e0-e5dc-4702-9484-30865dbdf572)
 ![image](https://github.com/user-attachments/assets/70f442da-59eb-4f55-90eb-a23f0446507b)
 
