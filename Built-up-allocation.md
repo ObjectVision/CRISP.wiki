@@ -19,7 +19,7 @@ Model setup is a compromise that makes the best of available methods and limited
 ### Suitabilities
 The percentage suitability for the built-up area is determined using a logistic regression analysis performed by the Vrije Universiteit Amsterdam. This logistic regression explains the presence of grid cells at least 2.5% built-upon. In this study, this is referred to as the [[calibration]]. The resulting coefficients per attributing factor are combined with the geographical data of these factors to generate a map that shows the unscaled suitability values of built-up being present. Subsequently, this is transformed using a logit function to express the percentage suitability or probability of the built-up area being present. 
 
-_Table 1_Exemplary calibration results
+_Table 1 Exemplary calibration results_
 Variables | Africa | Asia | Australia Oceania | Europe | North America | South America
 -- | -- | -- | -- | -- | -- | --
 Intercept | 1.759 | 0.310 | 7.393 | -4.620 | 2.761 | 1.674
