@@ -9,7 +9,7 @@ To repeat the introductory section in this wiki, the approach to model built-up 
 ## Distributing built-up area
 The total area of built-up land that is _added _in a decade is assumed to be known for regions. In the reference application, these regions are so-called functional areas. The built-up allocator described here serves to downscale the exogenous built-up land change and add it to pre-existing built-up land. The currently used GHSL data discerns built-up land with a residential and non-residential use. In the reference application, only residential developments are added to the total built-up land that existed in 2020. 
 Model setup is a compromise that makes the best of available methods given limited data and computational resources. The introduced modelling logic aims for the regionally projected new development to be located in the most likely locations while maintaining built-up value distributions close to historical value distributions. This setup is especially limited because available built-up data is unsuitable for grid-based comparisons over time. Statistical methods are more reliable when assessing land use's static presence than fractions' changes. The model setup, therefore, multiplies the results of two empirical elements (namely, estimated suitabilities and a expected top-up) with a counterbalancing mechanism so that the equation is <br>
-> Weight = % Suitability * Moving-up probability * Balancing factor. <br>> 
+> Weight = % Suitability * Moving-up probability * Balancing factor. <br>  
 Weight is subsequently used as a proxy to guide the downscaling in a straightforward `scalesum()`operation, ie
 `scalesum(Weight, identification grid of functional area membership, built-up development at the functional area level)`
 
