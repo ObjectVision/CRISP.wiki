@@ -1,7 +1,7 @@
 - [[About the model|Home]]
 - [[Model mechanics]]
-  - [[Calibration]]
   - [[Define subnational units for projections]]
+  - [[Calibration]]
   - [[Built-up allocation]]
   - [[Population allocation]]
 - [[Tutorial]]
