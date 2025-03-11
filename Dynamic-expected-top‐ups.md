@@ -7,4 +7,4 @@ As a project-specific assumption, we therefore modify the ETs with a dynamic com
 
 Available_Space = 1 - (total area expected built-up in year / area in compacted domain)
 
-Subsequently, ET values are modified in 
+Subsequently, ET values are modified in [CJC: to be continued]
