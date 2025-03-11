@@ -17,7 +17,7 @@ Weight is subsequently used as a proxy to guide the downscaling in a straightfor
 ## Allocation of built-up area
 
 ### Suitabilities
-The percentage suitability for the built-up area is determined using a logistic regression analysis performed by the Vrije Universiteit Amsterdam. This logistic regression explains the presence of grid cells at least 2.5% built-upon. In this study, this is referred to as the [[calibration]]. The resulting coefficients per attributing factor are combined with the geographical data of these factors to generate a map that shows the unscaled suitability values of built-up being present. Subsequently, this is transformed using a logit function to express the percentage suitability or probability of the built-up area being present. 
+The percentage suitability for the built-up area is determined using a logistic regression analysis performed by the Vrije Universiteit Amsterdam. This logistic regression explains the presence of grid cells at least 2.5% built-upon. In this study, this is referred to as the [[calibration]]. The resulting coefficients per attributing factor are combined with the geographical data of these factors to generate a map that shows the unscaled suitability values of built-up being present. Subsequently, this is transformed using a logit function to express the percentage suitability or probability of the built-up area being present. Results from a calibration exercise are shown in Table 1.
 
 _Table 1 Exemplary calibration results_
 Variables | Africa | Asia | Australia Oceania | Europe | North America | South America
@@ -38,9 +38,24 @@ IsProtectedArea | -0.204 | -0.170 |   |   | -0.415 | -0.193
 IsFloodProneArea_RP100 | -0.165 |   |   | 0.128 | 0.667 |  
 Earthquakes_MMI_Index | 0.084 | 0.055 | -0.113 | 0.020 | -0.022 | -0.131
 Landslide_prone | -0.206 | -0.067 | -1.049 | -0.455 | -0.352 | -0.198
+
 Note: for the most recent calibration results, please refer to the repository or report.
 
+From these results follows that built-up presence is for instance more likely with more people in the direct neighbourhood (described by ln_PopulationDensity_2000_8dir), less likely farther from the coast (Distance2Coastline), and less likely in locations with steep slopes (slope). Comprehensive suitability results for Nicaragua are shown in the picture below: 
 
+_Figure 1 Exemplary suitability map
+![image](https://github.com/user-attachments/assets/ae0713a0-c513-4017-89c8-e72cce1b4730)
+
+
+
+### Balancing factor
+As noted before, the statistical value distribution of built-up land is remarkably resilient, and somewhat resembles a power-law distribution. To establish this, built-up fractions from GHSL have been binned into 1%-wide classes in 2000 and 2020, and subsequently plotted for the six continents accounted for (see Figure 2).
+
+_Figure 2 Density plots of built-up development by 1% built-up class
+![image](https://github.com/user-attachments/assets/7adb41e0-e5dc-4702-9484-30865dbdf572)
+![image](https://github.com/user-attachments/assets/70f442da-59eb-4f55-90eb-a23f0446507b)
+
+Cells in the low development range tend to have structurally very low suitabilities, which implies that they would receive very little additional development if only downscaling using suitabilities. This tends to shift the value distribution to the right and ultimately choke development somewhat as the supply of mid-level development dries up. A counterbalancing mechanism has been introduced to account for structural variation in suitability per level of pre-existing development. This mechanism uses the reciprocal of the average suitability per built-up percentage class to offset the correlation between suitabilities and existing densities. Thus, if a percentage class has structurally low suitabilities, this mechanism nudges the model to allocate more to this class. In contrast, if a percentage class has structurally high suitabilities, the percentage class receives a penalty. 
 
 ### Expected Top-ups
 Historical analysis shows that, statistically, built-up fractions resemble a power-law value distribution, remaining remarkably similar over time. Thus built-up development seems to follow a moving-up logic, in which all grid cells may receive a varying degree of built-up. Critical infrastructure needs to be improved at low densities, making new development relatively costly. At high densities, development is restricted in terms of available space (and thus degrees of freedom in construction design) and, for example, because of NIMBYism. 
@@ -50,8 +65,7 @@ It therefore stands to reason that the amount of built-up already present in a g
 
 The methods to generate study-area specific transition matrices are available in `/sourcedata/Builtup/percentage_matrix`. The currently implemented ET values are available in `/Classifications/AllShares` and unioned to a generic matrix in `/Classifications/Shares_Per_Continent/Moving_up_probability`. ETs are computed iteratively in e.g. `/Analysis/Future/Allocate_Builtup/[Y____]/Suitability/Expected_increase`, and multiplied with suitabilities and the balancing factor discussed below in `/Analysis/Future/Allocate_Builtup/[Y____]/Suitability/FinalProb`. The algorithm foresees an optional weighting of ET values, by which ETs in a territory are weighted with the available space in the territory. This leads to relatively more transitions towards high built-up fractions in regions with limited space availability. The weighting approach is coded in `/Analysis/Future/Allocate_Builtup/Y2030/Suitability/Dynamic_Expected_increase`.
 
-### Balancing factor
-The moving-up probability tends to shift development outwards to urban fringes, as, in particular, reasonably suitable mid-level developments become attractive. However, the combination of empirically derived suitabilities and moving-up probabilities cannot remain close to historical value distributions. Especially cells in the low development range tend to have structurally very low suitabilities, which implies that they receive very little additional development. This tends to shift the value distribution to the right and ultimately choke development somewhat as the supply of mid-level development dries up. A counterbalancing mechanism has been introduced to account for structural variation in suitability per level of pre-existing development. This mechanism uses the reciprocal of the average suitability per built-up percentage class to offset the correlation between suitabilities and existing densities. Thus, if a percentage class has structurally low suitabilities, this mechanism nudges the model to allocate more to this class. In contrast, if a percentage class has structurally high suitabilities, the percentage class receives a penalty. 
+
 
 The final probability for the built-up area is then calculated by multiplying the initial probability, the ET value, and the probability balancing factor.
 
