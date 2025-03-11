@@ -51,13 +51,18 @@ The raw suitabilities for built-up land are calculated in `/Analysis/Future/Allo
 * If `/ModelParameters/Use_TempTifFiles` is TRUE, the model will read already present suitability results from the hard drive. This is much faster.
 
 ### Balancing factor
-As noted before, the statistical value distribution of built-up land is remarkably resilient, and somewhat resembles a power-law distribution. To establish this, built-up fractions from GHSL have been binned into 1%-wide classes in 2000 and 2020, and subsequently plotted for the six continents accounted for (see Figure 2).
+As noted before, the statistical value distribution of built-up land is remarkably resilient, and somewhat resembles a power-law distribution. To establish this, built-up fractions from GHSL have been binned into 1%-wide classes in 1990 and 2020, and subsequently plotted for the six continents accounted for (see Figure 2).
 
-_Figure 2 Density plots of built-up development by 1% built-up class_
+_Figure 2 Density plots of built-up development by 1% built-up class for all continents_
 ![image](https://github.com/user-attachments/assets/7adb41e0-e5dc-4702-9484-30865dbdf572)
 ![image](https://github.com/user-attachments/assets/70f442da-59eb-4f55-90eb-a23f0446507b)
 
-Cells in the low development range tend to have structurally very low suitabilities, which implies that they would receive very little additional development if only downscaling using suitabilities. This tends to shift the value distribution to the right and ultimately choke development somewhat as the supply of mid-level development dries up. A counterbalancing mechanism has been introduced to account for structural variation in suitability per level of pre-existing development. This mechanism uses the reciprocal of the average suitability per built-up percentage class to offset the correlation between suitabilities and existing densities. Thus, if a percentage class has structurally low suitabilities, this mechanism nudges the model to allocate more to this class. In contrast, if a percentage class has structurally high suitabilities, the percentage class receives a penalty. 
+The modelling framework attempts to reflect the resilience of distribution through a set of rules. Cells in the low development range tend to have structurally very low suitabilities. Figure 3 shows the distribution of suitability values, per 1% built-up bin, for Nicaragua. 
+
+_Figure 3 Suitability distribution by prior built-up class in Nicaragua_
+![image](https://github.com/user-attachments/assets/d63cf7cc-3eae-4041-a16c-84b878194497)
+
+The skewed suitability distribution implies that cells with low prior development would receive very little additional development if the model downscales using unmodified suitability levels as a proxy. This would shift the value distribution to the right and ultimately choke development somewhat as the supply of mid-level evelopment dries up. A counterbalancing mechanism has been introduced to account for structural variation in suitability per level of pre-existing development. This mechanism uses the reciprocal of the average suitability per built-up percentage class to offset the correlation between suitabilities and existing densities. Thus, if a percentage class has structurally low suitabilities, this mechanism nudges the model to allocate more to this class. In contrast, if a percentage class has structurally high suitabilities, the percentage class receives a penalty. 
 
 ### Expected Top-ups
 Historical analysis shows that, statistically, built-up fractions resemble a power-law value distribution, remaining remarkably similar over time. Thus built-up development seems to follow a moving-up logic, in which all grid cells may receive a varying degree of built-up. Critical infrastructure needs to be improved at low densities, making new development relatively costly. At high densities, development is restricted in terms of available space (and thus degrees of freedom in construction design) and, for example, because of NIMBYism. 
