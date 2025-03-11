@@ -89,6 +89,7 @@ The final probability for built-up area is subsequently used as a proxy to dispe
 _Figure 6 Exemplary built-up allocation results for Nicaragua_
 
 ![image](https://github.com/user-attachments/assets/85c1d792-8924-4c7b-bf8e-bc468f2755a8)
+
 ![image](https://github.com/user-attachments/assets/aa6b0b5c-6eba-4294-b6fd-69ffacaa7191)
 
 
