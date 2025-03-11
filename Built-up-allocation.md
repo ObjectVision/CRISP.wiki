@@ -1,4 +1,10 @@
-The principal aim is to forecast the population per grid cell through to the year 2100, commencing with modelling built-up areas and subsequently populating these areas based on suitability scores alongside local, regional, and temporal constraints.
+The principal aim is to forecast the population per grid cell through to the year 2100, commencing with modelling built-up areas and subsequently populating these areas based on suitability scores alongside local, regional, and temporal constraints. Reference built-up land [is based on the 2023 release of the GHSL](https://human-settlement.emergency.copernicus.eu/ghs_buS2023.php). 
+
+To repeat the introductory section in this wiki, the approach to model built-up development is based on four premises:
+1) mirroring GHSL assumptions, built-up fractions cannot be reduced, so that only additional built-up fractions are distributed;
+2) locations differ in suitability, and more suitable locations are more likely to receive additional built-up;
+3) from GHSL built-up grids follows that 60% is a realistic cut-off for built-up development in a grid cell;
+4) over time, the statistical distribution of built-up values is remarkably resilient, maintaining similarity to a power-law distribution even in territories with considerable built-up development.
 
 ## Distributing built-up area
 This extension can be allocated to cells subject to local and temporal limitations to distribute the regional increment of built-up area (the difference between the baseline and forecasted states). Marcello Schiavina empirically establishes these limitations and prescribes the maximal increase per time step in the proportion of built-up area per cell, contingent on whether a cell represents a local maximum, is devoid of built-up area or has reached saturation. The difference between the maximal permitted built-up area in a time step, and the initial level denotes the potential addition to a cell. The most appropriate cells for the allocated built-up area are determined through logistic regression analysis conducted by the Vrije Universiteit Amsterdam, described in this study as the [[calibration]]. The resulting coefficients for each influencing factor are multiplied with the geographical distributions of these factors to produce a probability map that delineates the likelihood of the presence of built-up areas.
