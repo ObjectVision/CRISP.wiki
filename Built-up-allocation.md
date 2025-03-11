@@ -19,7 +19,7 @@ Model setup is a compromise that makes the best of available methods and limited
 ### Suitabilities
 The percentage suitability for the built-up area is determined using a logistic regression analysis performed by the Vrije Universiteit Amsterdam. This logistic regression explains the presence of grid cells at least 2.5% built-upon. In this study, this is referred to as the [[calibration]]. The resulting coefficients per attributing factor are combined with the geographical data of these factors to generate a map that shows the unscaled suitability values of built-up being present. Subsequently, this is transformed using a logit function to express the percentage suitability or probability of the built-up area being present. 
 
-_Table 1_Exemplary calibration results (for the most recent values, refer to the repository)
+_Table 1_Exemplary calibration results
 Variables | Africa | Asia | Australia Oceania | Europe | North America | South America
 -- | -- | -- | -- | -- | -- | --
 Intercept | 1.759 | 0.310 | 7.393 | -4.620 | 2.761 | 1.674
@@ -38,6 +38,7 @@ IsProtectedArea | -0.204 | -0.170 |   |   | -0.415 | -0.193
 IsFloodProneArea_RP100 | -0.165 |   |   | 0.128 | 0.667 |  
 Earthquakes_MMI_Index | 0.084 | 0.055 | -0.113 | 0.020 | -0.022 | -0.131
 Landslide_prone | -0.206 | -0.067 | -1.049 | -0.455 | -0.352 | -0.198
+Note: for the most recent calibration results, please refer to the repository or report.
 
 ### Expected Toenames
 Historical analysis shows that, statistically, built-up fractions resemble a power-law value distribution, remaining remarkably similar over time. Thus built-up development seems to follow a moving-up logic, in which all grid cells may receive a varying degree of built-up. Critical infrastructure needs to be improved at low densities, making new development relatively costly. At high densities, development is restricted in terms of available space (and thus degrees of freedom in construction design) and, for example, because of NIMBYism. 
