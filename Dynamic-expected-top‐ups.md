@@ -21,11 +21,12 @@ The dynamic weighting of ET values effectively increases ET values for grid cell
 _Figure 1 Available space weights for different levels of prior built-up development (x-axis) and available space (A)_
 ![image](https://github.com/user-attachments/assets/ca634fb8-8680-4edb-a19e-e8548237b456)
 
-Multiplying ET values with these available space weights causes a general value increase, see Figure 2.
+Multiplying ET values with these available space weights causes a notable general value increase, see Figure 2. General value increases do not necessarily affect the downscaling, as the weighted ETs are only used as a proxy variable in a scalesum.
 
-_Figure 2 Available space weights multiplied with stylised ET values_
+_Figure 2 Available space weights multiplied with tentative ET values for Africa_
 
 ![image](https://github.com/user-attachments/assets/4cb2b85b-aafd-433c-804c-65d6746efac6)
 
+However, the weighting also causes a rearrangement of the distribution. This is more obvious when scaling back the above three weighted distributions, so that for all three lines the sum of all values is 1 (see Figure 3). There clearly the weighting causes increasing emphasis on the right-hand side of the current built-up range. In turn, this nudges the model to concentrate more of the additional built-up development in areas that already have considerable levels of development. 
 
 
