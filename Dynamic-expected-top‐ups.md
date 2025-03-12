@@ -29,4 +29,7 @@ _Figure 2 Available space weights multiplied with tentative ET values for Africa
 
 However, the weighting also causes a rearrangement of the distribution. This is more obvious when scaling back the above three weighted distributions, so that for all three lines the sum of all values is 1 (see Figure 3). There clearly the weighting causes increasing emphasis on the right-hand side of the current built-up range. In turn, this nudges the model to concentrate more of the additional built-up development in areas that already have considerable levels of development. 
 
+_Figure 3 Tentative ET values weighted by available space weights and then rescaled so that the sum of all values in a line is 1_
+
+![image](https://github.com/user-attachments/assets/d7237f52-2d80-41e9-a6a6-38794cddedbf)
 
