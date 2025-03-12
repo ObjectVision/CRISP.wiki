@@ -1,13 +1,15 @@
 ## Distributing population
-To distribute the population, we employ similar methodologies, albeit with nuanced adjustments. Once again, we utilise local and temporal constraints from Marcello Schiavina's research, focusing this time on population densities. The suitability for the population is again the result of the calibration study but augmented by truncating non-negative values. 
+Population is distributed according to stylised, universal rules that depend on 1) the simultaneous results of [[built-up allocation]], 2) the locational suitability functions for built-up land that are estimated in the [[calibration]] exercise, and 3) a number of general time and location-specific limitations. We msut concede that, ideally, the population distribution procedure is tied less stringently to built-up modelling than is currently the case (as discussed e.g. [here](https://link.springer.com/article/10.1007/s12061-023-09518-x)). To properly capture population changes, data is required that describes ground-truth, observed population changes. Unfortunately, such population data is still elusive at the global level. Available population data such as provided by GHSL are the result of dasymetric mapping that relies on built-up fractions or built-up volume as a proxy. We thus make use of these, and will later explore population changes in more detail in locations where the needed ground-truth population grids are available.
 
 The distribution of the population proceeds in four steps:
-1.	The initial population is shrunk to accommodate population decline and facilitate densification. First, all cells will lose 10% of their initial population. This proportional reduction has the most significant impact on dense cells. 
-2.	All inhabited cells undergo a reduction based on a fixed quota set at 10% of the average initial population across these cells. This step predominantly affects cells with lower densities, as the reduction is absolute. 
-3.	Then, the newly built-up areas will be populated based on the average initial built-up population density within the vicinity of a 3x3 cell radius.
-4.	The remaining population claim is met by iteratively assigning the population to cells according to suitability with an increasing scaling factor. This assignment is limited by the maximum allowed density.
+1)	The initial population is reduced to accommodate population decline and facilitate densification. This reduction approximates migration out of grid cells. Population is initially taken out of grid cells that are unattractive according to the logit transformation of locational suitabilities. 
+2)      If not enough people can be taken out of unattractive grid cells to obtain the expected number of outmigrants,  a blanket percenta of additional people are drawn out of still populated grid cells.
+3)	Then, the newly built-up areas will be populated based on the average initial built-up population density in the neighbourhood. This neighbourhood is defined using a 3x3 cell radius.
+4)	The remaining population claim is met by iteratively assigning the population to cells according to suitability with an increasing scaling factor. This assignment is limited by the maximum allowed density.
 
-These steps are designed to effectively reallocate the population, taking into account declines and the need for densification. Adjustments are made for both high- and low-density areas. 
+These steps are designed to allocate newcomers in a functional area and slowly reallocate the population, taking into account declines and the likely slight densification. 
+
+[GHS-POP](https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php) data serve as the basis for population modelling, with 2020 as the reference year. However, as is often the case, the aggregate populations in 2020 according to the GHSL layer does not match the national populations according to the population projections used in this study. To eliminate any inconsistencies due to agreement on aggregate population counts, Marcello Schiavina has prepared a tailored set of population grids 1975 - 2020 that are fully consistent with the population totals according to the used projections.
 
 ## Allocation of population
 
@@ -15,7 +17,13 @@ These steps are designed to effectively reallocate the population, taking into a
 First, we determine the number of persons per km2 of residential built-up area and truncate this to the maximum of 1 million people per km2 of residential built-up area (or one person per m2). Calculating this back to the number of persons per cell, we corrected discrepancies between the GHS and GHSL data layers. 
 
 ### Local maxima
-Like built-up area simulation, we determine the maximum number of persons per cell that may grow per timestep. 
+We start by determining the maximum number of persons per cell that the population may grow in a timestep. A timestep entails a decade, and is noted here as T1 to T2. 
+
+As a general rule, the model does not allow population densities to exceed 100,000 inhabitants per km2. Furthermore, the model applies timestep-specific constraints. These constraints are derived from an extensive analysis of historical population changes according to the 2023 release of [GHS-POP](https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php).
+* If a cell has the highest local population in a square of 3x3 in T1, it can only increase by 3,500 people per km2  in T2;
+* If a cell is populated but it doesn’t have the highest local population in a square of 3x3 in T1, it can only increase in T2 to the local maximum in T1 + 2,500 people per km2;
+* If a cell is not populated in T1, it can only increase by 350 people per km2 in T2.
+These constraints are expressed as room for additional population. They are grid-cell specific and recomputed in every timestep. 
 
 ### Suitability
 While local attractiveness for development is expressed as a logit probability for built-up, an unscaled suitability map is used for the population. This unscaled map is an intermediate result of the function used to compute built-up probabilities. However, the negative values are truncated to 0. 
