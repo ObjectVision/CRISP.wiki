@@ -23,18 +23,56 @@ As a general rule, the model does not allow population densities to exceed 100,0
 * If a cell has the highest local population in a square of 3x3 in T1, it can only increase by 3,500 people per km2 built-up  in T2 (parameter in `/ModelParameters/Pop_r_if_LocalMax`);
 * If a cell is populated but it doesn’t have the highest local population in a square of 3x3 in T1, it can only increase in T2 to the local maximum in T1 + 2,500 people per km2 (parameter in `/ModelParameters/Pop_r_if_notLocalMax`);
 * If a cell is not populated in T1, it can only increase by 350 people per km2 built-up in T2 (parameter in `/ModelParameters/Pop_r_if_notPopulated`).
-These constraints are multiplied with simultaneous built-up fractions; they are grid-cell specific and recomputed in every timestep. The decision tree for these constraints is coded in `/Analysis/Future/Allocate_Population/[YEAR]/LocalMaxima/MaxAllowed_Population`. Finally all constraints are expressed as room for additional population in e.g. `/Analysis/Future/Allocate_Population/Y2030/NewState/Room_for_Population`. This is done by taking the absolute constraint, and reducing it with the population present before allocation.
+These constraints are multiplied with simultaneous built-up fractions; they are grid-cell specific and recomputed in every timestep. The decision tree for these constraints is coded in `/Analysis/Future/Allocate_Population/[YEAR]/LocalMaxima/MaxAllowed_Population`. Finally all constraints are expressed as room for additional population in e.g. `/Analysis/Future/Allocate_Population/[YEAR]/NewState/Room_for_Population`. This is done by taking the absolute constraint, and reducing it with the population present before allocation.
 
 ### Filling population pools
 Every functional area has a population pool that contains foreseen population growth plus a parametrized percentage of the prior population. This parameter percentage represents internal migration and is adaptable through `/ModelParameters/Pop_Internal_Migration_Reduction_Rate_base`. In the reference application this internal migration parameter is set at 1%. 
 * If the regional population increases, the pool size equals the population growth + the portion of the regional population that is set to migrate within the region.
 * If the regional population shrinks, a larger portion of the prior population is taken out of grid cells, ensuring that the model reallocates the wanted internal migration rate. In this case the population pool equals the internal migrants.
 
-Population is subsequently first taken out of locations weighted by unsuitability. This is done using the results from the logit probability function estimated in [[calibration]]. 
+The percentage of people that needs to be drawn from the grid cells in a functional area is defined in e.g. `/Analysis/Future/Allocate_Population/[YEAR]/Initial_Population_Scaled_Reduction_Rate`, and computed as such:
+> Rate to be drawn = minimum(% population change, 0) - Internal Migration Rate
 
-[CJC: to be continued]
+which is subsequently treated as an absolute (ie positive) value and multiplied with the amount of people in T1 in the functional area. The result is the amount of people that needs to be drawn in e.g. `/Analysis/Future/Allocate_Population/[YEAR]/NewState/Regional_Population_to_draw`
 
-First, the starting population is reduced with a proportional reduction rate. In most cases, the population in all cells is reduced by 2.5%. Then, we will apply an absolute reduction. We first calculate the average population per populated cell per region, which is then multiplied by the absolute reduction rate, for example, 2.5%. Then, this value is redacted from all populated cells up to zero. The proportional and absolute reduction rates are parameter settings that accommodate shrinking populations and internal movements. However, if there is projected shrinkage, the reduction factor is at least two times the projected shrinkage. Thus, we ensure the model always has a pool of people who must be allocated.
+Population is subsequently first taken out of locations weighted by unsuitability. This is done using the results from the logit probability function estimated in [[calibration]]. Suitability is indicated here by the probabilities computed through the suitability function estimated in [[calibration]]. Using these probabilities we establish the scaled reduction rate `/Analysis/Future/Allocate_Population/[YEAR]/Suitability/Scaled_Reduction` as: 
+
+>Scaled reduction = 1 - (0 <= probability <= 1)
+
+Subsequently, we create a proxy variable for reductions in `/Analysis/Future/Allocate_Population/[YEAR]/Suitability/Scaled_Reduction_Proxy` as :
+
+>Reduction proxy = Population (T1) * Scaled reduction
+
+We subsequently compute the amount of people that we draw from each grid cell through a scalesum in `/Analysis/Future/Allocate_Population/[YEAR]/NewState/Regional_Scaled_Reduction`, limiting the total draw to the amount of people present:
+
+>Scaled reduction = scalesum( Reduction proxy, functional area rel, regional population to draw ) <= Population (T1)
+
+The thus realised reduction is capped to ensure that no more people are taken out than present in a cell. In rare cases with sizeable population reductions (or limited population in unsuitable locations) the Regional scaled reduction may not be sufficient to draw sufficient people to the functional area's population pool. Thus the sum in `/Analysis/Future/Allocate_Population/[YEAR]/NewState/Regional_Scaled_Reduction` may be smaller than the regional population to draw. 
+To ensure that the population pool is filled sufficiently, we draw the necessary remainder as a percentage of every grid cell's remaining population. To do so, we first assess the percentage of people that still need to be drawn in `/Analysis/Future/Allocate_Population/[YEAR]/NewState/Proportion_Potential_Additional_Reduction`. This is done per functional area as:
+
+>Proportion of potential additional reduction = (Regional population to draw - Regional scaled reduction) / (Population, T1 -  Regional scaled reduction).
+
+We then draw a second group of population from grid cells in `/Analysis/Future/Allocate_Population/[YEAR]/NewState/Additional_Proportional_Reduction` as: 
+
+>Additional proportional reduction = Proportion of potential additional reduction * Population (T1)  
+
+Subsequently, we identify the remainder population in `/Analysis/Future/Allocate_Population/[YEAR]/NewState/Remaining_Population` as:
+
+>Remaining population = Population (T1) - Scaled reduction - Additional proportional reduction
+
+The below Figure 1 illustrates the potential distribution of reductions from the existing population (T1). In this example, the majority of population reductions is drawn from cells with a low locational suitability. However another 5% of the population is drawn proportionally for the sake of example; practically such a considerable proportional reduction only occurs in functional areas undergoing sizeable population decline.
+
+_Figure 1 exemplary scaled and proportional population reductions by stylized locational suitability bins_
+![image](https://github.com/user-attachments/assets/a36259dc-9102-4667-929a-236fba0b9f9b)
+
+
+***
+
+NOTE: In earlier model versions, the amount of people drawn from unsuitable location also depends on the percentage of a grid cell that we maximally allow to be taken out of a grid cell. This percentage is governed through a parameter, namely `/ModelParameters/Pop_Suitability_Reduction_Scale`. In the reference application this parameter is set to 0.9 (90%). It is advisable to set this parameter above 0.5, as that allows grid cells to become depopulated. The code has evolved considerably since this parameter was included. At this moment it is unsure if this setting still has an impact on results. This needs to be verified.
+
+***
+
+### Allocating people to new built-up land
 
 Next, we allocate the population to the newly built-up area. This is accomplished by first calculating the average local population density in a residential area multiplied by the freshly built-up area. This is what can maximally be allocated to the newly developed area. This maximum is scaled down if necessary to ensure that the reduced population plus the freshly built-up area population is no more than the regional projection. This additional population is added to the reduced population. In most cases, this has yet to satisfy the regional population projection. 
 
