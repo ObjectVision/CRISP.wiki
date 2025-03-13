@@ -35,7 +35,7 @@ The percentage of people that needs to be drawn from the grid cells in a functio
 
 which is subsequently treated as an absolute (ie positive) value and multiplied with the amount of people in T1 in the functional area. The result is the amount of people that needs to be drawn in e.g. `/Analysis/Future/Allocate_Population/[YEAR]/NewState/Regional_Population_to_draw`
 
-Population is subsequently first taken out of locations weighted by unsuitability. This is done using the results from the logit probability function estimated in [[calibration]]. Suitability is indicated here by the probabilities computed through the suitability function estimated in [[calibration]]. Using these probabilities we establish the scaled reduction rate `/Analysis/Future/Allocate_Population/[YEAR]/Suitability/Scaled_Reduction` as: 
+Population is subsequently first taken out of locations weighted by unsuitability. This is done using the results from the logit probability function estimated in [[calibration]]. Using these probabilities we establish the scaled reduction rate `/Analysis/Future/Allocate_Population/[YEAR]/Suitability/Scaled_Reduction` as: 
 
 >Scaled reduction = 1 - (0 <= probability <= 1)
 
@@ -65,6 +65,9 @@ The below Figure 1 illustrates the potential distribution of reductions from the
 _Figure 1 exemplary scaled and proportional population reductions by stylized locational suitability bins_
 ![image](https://github.com/user-attachments/assets/a36259dc-9102-4667-929a-236fba0b9f9b)
 
+Given the remainder population, we can compute the population pool. This is not done explicitly in the model, but would take this shape:
+
+> Regional pool = Expected population in T2 - Remainder population
 
 ***
 
