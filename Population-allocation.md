@@ -100,13 +100,33 @@ To achieve this, we first calculate the remaining vacancy for population per cel
 
 The product of vacancy and suitability is deemed a proportionality factor, so that: 
 
->Proportionality factor = vacancy * 0 >= suitability
+>Proportionality factor = vacancy * ( 0 >= suitability )
 
-This proportionality factor is aggregated per region into the ‘summed proportionality factor’ (`/Analysis/Future/Allocate_Population/[YEAR]/NewState/Sum_ProportionalityFactor`). We then calculate a scale factor by dividing the remaining claim with the summed proportionality factor, ie:
+This factor is aggregated per region into the ‘summed proportionality factor’ (`/Analysis/Future/Allocate_Population/[YEAR]/NewState/Sum_ProportionalityFactor`). We then calculate a scale factor by dividing the remaining claim with the summed proportionality factor, ie:
 
->Initial scale factor = Expected population (T2) - Remaining population - population in new built-up land) / Summed proportionality factor
+>Initial scale factor = Expected population (T2) - Remaining population - population in new built-up land / Summed proportionality factor
 
-Subsequently iterations are needed to optimize the distribution of population given suitability and vacancies. Per iteration, an adapted scale factor is fed into the loop. Where we find the lowest value of the room for population, or the multiplication of the regional scale factor times the suitability, and the normalised room for population, this result is then rounded towards an integer to lose fractional people. Next, we must correct the scale factor to accommodate leftover claims by dividing the remaining claim by the realisation in that iteration. This is the rescale factor, which we multiply by the initial scale factor. The new scale factor is then fed into the next iteration. The population from the last iteration is then added to the population before the allocation procedure to obtain the population grid for that timestep.
+This expresses the amount of people to allocate, per unit of proportionality, which in turn is a product of vacancy and suitability. 
+
+Subsequently iterations are needed to optimize the distribution of population given proportionality. This iterative process has crude similarities with an iterative proportional fitting procedure. Per iteration, an adapted scale factor is fed into the loop. 
+
+Starting from the initial scale factor, 
+1) proportional population is distributed by multiplying the grid-cell proportionality with the input regional scale factor
+2) proportional population is capped so that it does not exceed the vacancy
+3) capped proportional population is added to the population never moved and allocated to new built-up areas, yielding realised total population
+4) a regional rescaling factor is estimated as the factor difference between wanted, exogenous, regional population and the population realised in this iteration
+5) the regional scale factor is multiplied with the rescaling factor, and subsequently passed to the next iteration. The process starts again from 1) with this new factor.
+
+Effectively, this iterative procedure starts by distributing the remainder population over the product of vacancy and suitability. In some places this will cause an overshoot vis-a-vis vacancies. Capping on vacancy means that the input scale factor does not lead to allocation of the entire remainder population. Thus iterative rescaling is needed in which effectively the proportional populations keeps producing larger overshoots, until the subsequent, vacancy-capped population equals the wanted remainder population size. 
+
+###Transform to integer population count
+The result of the iterative pushing upwards, then capping, is an optimized population distribution (given constraints and suitabilities). The result is a population distribution that is equal to the expected population and respects the imposed constraints. However, the population is expressed as a floating number, so that fractions of a person may be present in a grid cell. We subsequently transform these fractions into an integer number of people using a simple workflow:
+1) transform the floating population to an integer
+2) calculate n as the total population lost after transformation, as sum ( total population ) - sum (integer population )
+3) rank grid cells by the size of the fraction lost because of transformation to integer
+4) select the n grid cells with the highest rank from 3) and add a person to each.
+
+This process ensures integer population while maintaining the wanted population totals.
 
 
 
