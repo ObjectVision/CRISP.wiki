@@ -76,8 +76,12 @@ NOTE: In earlier model versions, the amount of people drawn from unsuitable loca
 ***
 
 ### Allocating people to new built-up land
+Next, we allocate population to newly built-up areas. New built-up areas in T2 are obtained from [[built-up allocation]] results in T2, reduced with the built-up results from T1. Thus these represent fractions of built-up land in every grid cell. Grid cells that already were partially built-upon in T1 can still have some The amount of population that a fraction of built-up land receives depends on three factors:
+* The amount of people in the regional pool
+* The parameter `/ModelParameters/Pop_ShareOfRestclaim_Prefers_newBU` that optionally maximizes the share of people in the regional pool allowed to be allocated to new built-up land (in the reference application this parameter is set to 1, so that there is no effective maximization).
+* The po [CJC: hier gebleven]
 
-Next, we allocate the population to the newly built-up area. This is accomplished by first calculating the average local population density in a residential area multiplied by the freshly built-up area. This is what can maximally be allocated to the newly developed area. This maximum is scaled down if necessary to ensure that the reduced population plus the freshly built-up area population is no more than the regional projection. This additional population is added to the reduced population. In most cases, this has yet to satisfy the regional population projection. 
+This is accomplished by first calculating the average local population density in a residential area multiplied by the freshly built-up area. This is what can maximally be allocated to the newly developed area. This maximum is scaled down if necessary to ensure that the reduced population plus the freshly built-up area population is no more than the regional projection. This additional population is added to the reduced population. In most cases, this has yet to satisfy the regional population projection. 
 
 Next, an iterative process follows to allocate the regionally projected population proportional to the suitability times of the vacancy up to the local maxima as saturation levels. Proportions that are omitted due to the saturation are allocated in subsequent iterations.
 
