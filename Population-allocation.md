@@ -77,17 +77,36 @@ NOTE: In earlier model versions, the amount of people drawn from unsuitable loca
 
 ### Allocating people to new built-up land
 Next, we allocate population to newly built-up areas. New built-up areas in T2 are obtained from [[built-up allocation]] results in T2, reduced with the built-up results from T1. Thus these represent fractions of built-up land in every grid cell. Grid cells that already were partially built-upon in T1 can still have some The amount of population that a fraction of built-up land receives depends on three factors:
-* The amount of people in the regional pool
+* The amount of people in the regional pool, as discussed in the previous section.
 * The parameter `/ModelParameters/Pop_ShareOfRestclaim_Prefers_newBU` that optionally maximizes the share of people in the regional pool allowed to be allocated to new built-up land (in the reference application this parameter is set to 1, so that there is no effective maximization).
-* The po [CJC: hier gebleven]
+* Average population over built-up land in the 3x3 neighbourhood.
 
-This is accomplished by first calculating the average local population density in a residential area multiplied by the freshly built-up area. This is what can maximally be allocated to the newly developed area. This maximum is scaled down if necessary to ensure that the reduced population plus the freshly built-up area population is no more than the regional projection. This additional population is added to the reduced population. In most cases, this has yet to satisfy the regional population projection. 
+This is accomplished by first calculating the average local population density in a residential area multiplied by the newly built-up area. The average local population density is calculated through `/Analysis/Future/Allocate_Population/[YEAR]/NewState/Avg_Local_Population_inRes_Density` and is based on the total population (in T1) and total built-up fractions (in T2) in a 3x3 neighbourhood as:
 
-Next, an iterative process follows to allocate the regionally projected population proportional to the suitability times of the vacancy up to the local maxima as saturation levels. Proportions that are omitted due to the saturation are allocated in subsequent iterations.
+>Population density = Total population (T1) in 3x3 neighbourhood / Total builtup (T2) in 3x3 neighbourhood
 
-To achieve this, we first calculate the remaining vacancy for population per cell, which is the difference between the population for the previous step and the maximum allowed population per cell. This vacancy is multiplied by the suitability and aggregated per region into the ‘sum_suitability’. We then calculate the scale factor, and the remaining claim is divided by ‘sum_suitability’. 
+This population density is what can maximally be allocated to a newly developed area. This maximum is scaled down proportionally if necessary, to ensure that the remaining population plus the just allocated population in new built-up areas does not exceed the regional projection, while retaining the geographical variation in population densities stemming from the local population density measure. The resulting additional population is coded in `/Analysis/Future/Allocate_Population/[YEAR]/NewState/Population_in_New_BuiltUp_Area` and added to the remaining population in `/Analysis/Future/Allocate_Population/[YEAR]/NewState/Population_beforeAllocation`. In most cases, this has yet to satisfy the regional population projection. Figure 2 shows provisional results for Nicaragua by juxtaposing additional built-up land in a grid cell with the amount of people allocated in a modelling timestep.
 
-Per iteration, an initial scale factor is fed into the loop. Where we find the lowest value of the room for population, or the multiplication of the regional scale factor times the suitability, and the normalised room for population, this result is then rounded towards an integer to lose fractional people. Next, we must correct the scale factor to accommodate leftover claims by dividing the remaining claim by the realisation in that iteration. This is the rescale factor, which we multiply by the initial scale factor. The new scale factor is then fed into the next iteration. The population from the last iteration is then added to the population before the allocation procedure to obtain the population grid for that timestep. 
+_Figure 2 Provisional results from a modelling timestep in Nicaragua showing additional population allocated to new built-up land as a function of the amount of built-up land in a grid cell_
+
+![image](https://github.com/user-attachments/assets/561f6ca5-9b92-4829-aed9-22a4fcd4e4a2)
+
+###Allocating the remainder population while maintaining local constraints
+Next, an iterative process allocates the regionally projected population proportional to suitability. Simultaneously, constraints are controlled for, ensuring that modelled population does not exceed the previously established local and general maximum population levels. Proportions that are omitted due to the saturation are allocated in subsequent iterations.
+
+To achieve this, we first calculate the remaining vacancy for population per cell, which is the difference between the population from the previous step (ie, `/Analysis/Future/Allocate_Population/[YEAR]/NewState/Population_beforeAllocation`) and the maximum allowed population per cell (`/Analysis/Future/Allocate_Population/[YEAR]/LocalMaxima/MaxAllowed_Population`). This yields a grid-specific vacancy level, which we multiply with an indication of the locational suitability of the grid cell. The suitability factor used here differs from the logit probability levels used earlier. Instead we take 
+1) the absolute suitability values before the logit transformation, ie the added results of multiplying estimated parameters with variable grids; and
+2) truncate negative values, so that suitability values are zero or higher (in `/Analysis/Future/Allocate_Population/[YEAR]/Suitability/NonNegative`). 
+
+The product of vacancy and suitability is deemed a proportionality factor, so that: 
+
+>Proportionality factor = vacancy * 0 >= suitability
+
+This proportionality factor is aggregated per region into the ‘summed proportionality factor’ (`/Analysis/Future/Allocate_Population/[YEAR]/NewState/Sum_ProportionalityFactor`). We then calculate a scale factor by dividing the remaining claim with the summed proportionality factor, ie:
+
+>Initial scale factor = Expected population (T2) - Remaining population - population in new built-up land) / Summed proportionality factor
+
+Subsequently iterations are needed to optimize the distribution of population given suitability and vacancies. Per iteration, an adapted scale factor is fed into the loop. Where we find the lowest value of the room for population, or the multiplication of the regional scale factor times the suitability, and the normalised room for population, this result is then rounded towards an integer to lose fractional people. Next, we must correct the scale factor to accommodate leftover claims by dividing the remaining claim by the realisation in that iteration. This is the rescale factor, which we multiply by the initial scale factor. The new scale factor is then fed into the next iteration. The population from the last iteration is then added to the population before the allocation procedure to obtain the population grid for that timestep.
 
 
 
