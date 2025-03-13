@@ -1,5 +1,6 @@
 - [[About the model|Home]]
 - [[Model mechanics]]
+  - [[Geography]]
   - [[Define subnational units for projections]]
   - [[Calibration]]
   - [[Built-up allocation]]
