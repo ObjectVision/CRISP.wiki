@@ -119,7 +119,7 @@ Starting from the initial scale factor,
 
 Effectively, this iterative procedure starts by distributing the remainder population over the product of vacancy and suitability. In some places this will cause an overshoot vis-a-vis vacancies. Capping on vacancy means that the input scale factor does not lead to allocation of the entire remainder population. Thus iterative rescaling is needed in which effectively the proportional populations keeps producing larger overshoots, until the subsequent, vacancy-capped population equals the wanted remainder population size. 
 
-###Transform to integer population count
+### Transform to integer population count
 The result of the iterative pushing upwards, then capping, is an optimized population distribution (given constraints and suitabilities). The result is a population distribution that is equal to the expected population and respects the imposed constraints. However, the population is expressed as a floating number, so that fractions of a person may be present in a grid cell. We subsequently transform these fractions into an integer number of people using a simple workflow:
 1) transform the floating population to an integer
 2) calculate n as the total population lost after transformation, as sum ( total population ) - sum (integer population )
