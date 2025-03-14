@@ -28,6 +28,7 @@ The model uses a set of internal boundaries that represent continents, countries
 Many of the choices in the model's internal boundary system cascade from choices made in the functional area creation process. The source of all country borders is the [GADM](https://gadm.org/) database. However, these borders have been adapted by JRC's GHSL team, essentially moving country boundaries 3km into seas and oceans where possible. This has the advantage that e.g. outcrop raster cells are always included within country borders. Another important change is that, for modelling purposes, the Russian federation has been split into a European and Asian part named ARUS and ERUS. This has been necessary because the functional area definitions depend on continental OpenStreetMap (OSM) network databases. In those OSM databases, Russia is also split into a European and Asian part. The model inherited this separation, so that Russia is split into two 'countries' that are on different continents. Figure 2 shows the current representation of continents in the model, highlighting Europe.
 
 _Figure 2 Continents as they are currently defined in the CRISP model_
+![image](https://github.com/user-attachments/assets/9f569ab6-b465-4041-80d1-8dd3be7c6458)
 
 
 
