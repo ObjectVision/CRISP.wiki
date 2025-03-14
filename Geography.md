@@ -12,11 +12,11 @@ A large number of study area definitions are already available for both Mollweid
 
 ## Compacted domain
 For the sake of computational simplicity, the model does not include all grid cells within a study area. We **exclude** grid cells that
-* are more than 5km away from a grid cell that has _any_ built-up development in 2020; 
 * are not within the territorial boundaries for which exogenous expectations on built-up and population are defined;
-* are permanently covered by surface water or ice.
+* are permanently covered by surface water or ice; and
+* are more than 5km away from a grid cell that has _any_ built-up development in 2020.
 
-The boundaries-based criterion  [cjc: tot hier]
+The boundaries-based criterion ensures that grid cells are not somehow included if they are not covered in the exogenous regional projections for built-up and population. We exclude grid cells permanently covered water and ice as sustained built-up development is highly unlikely in such locations (thus we are not taking into account efforts to reclaim land from water). Finally, we exclude all grid cells that are more than 5km away from any known built-up development estmated by [GHSL built-up](https://human-settlement.emergency.copernicus.eu/ghs_buS2023.php) for 2020. This criterion was chosen to restrict the number of observations used for modelling in land-areas with very limited human occupation such as the Sahara desert. Historical analysis 
 
 ## Internally used boundaries
 
