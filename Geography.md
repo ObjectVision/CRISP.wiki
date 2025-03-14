@@ -11,9 +11,12 @@ To change the study area, adapt `/ModelParameters/StudyArea_manually`. This is a
 A large number of study area definitions are already available for both Mollweide and LatLong in `/Geography/StudyAreas`. If a wanted study area is not yet defined, users can add them by copy-pasting and then adapting code in that model section.
 
 ## Compacted domain
-For the sake of computational simplicity, the model does not include all grid cells within a study area. Grid cells that 
+For the sake of computational simplicity, the model does not include all grid cells within a study area. We **exclude** grid cells that
+* are more than 5km away from a grid cell that has _any_ built-up development in 2020; 
+* are not within the territorial boundaries for which exogenous expectations on built-up and population are defined;
+* are permanently covered by surface water or ice.
 
-[CJC: tot zover]
+The boundaries-based criterion  [cjc: tot hier]
 
 ## Internally used boundaries
 
