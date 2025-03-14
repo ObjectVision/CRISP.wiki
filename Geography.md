@@ -11,12 +11,17 @@ To change the study area, adapt `/ModelParameters/StudyArea_manually`. This is a
 A large number of study area definitions are already available for both Mollweide and LatLong in `/Geography/StudyAreas`. If a wanted study area is not yet defined, users can add them by copy-pasting and then adapting code in that model section.
 
 ## Compacted domain
-For the sake of computational simplicity, the model does not include all grid cells within a study area. We **exclude** grid cells that
+The model derives its observations and most data from tiled rasters. These rasters are designated as 'domain' (internal reference is `/geography/domain`). For the sake of computational simplicity, the model does not include all grid cells within a study area. We **exclude** grid cells that
 * are not within the territorial boundaries for which exogenous expectations on built-up and population are defined;
 * are permanently covered by surface water or ice; and
 * are more than 5km away from a grid cell that has _any_ built-up development in 2020.
 
-The boundaries-based criterion ensures that grid cells are not somehow included if they are not covered in the exogenous regional projections for built-up and population. We exclude grid cells permanently covered water and ice as sustained built-up development is highly unlikely in such locations (thus we are not taking into account efforts to reclaim land from water). Finally, we exclude all grid cells that are more than 5km away from any known built-up development estmated by [GHSL built-up](https://human-settlement.emergency.copernicus.eu/ghs_buS2023.php) for 2020. This criterion was chosen to restrict the number of observations used for modelling in land-areas with very limited human occupation such as the Sahara desert. Historical analysis 
+The resulting selection of grid cells that are included in the modelling are called the 'compacted domain'. This domain is defined here: `/geography/domain_Mollweide/IsCompactedDomain` 
+
+The boundaries-based criterion ensures that grid cells are not somehow included if they are not covered in the exogenous regional projections for built-up and population. We exclude grid cells permanently covered water and ice as sustained built-up development is highly unlikely in such locations (thus we are not taking into account efforts to reclaim land from water). Finally, we exclude all grid cells that are more than 5km away from any known built-up development estmated by [GHSL built-up](https://human-settlement.emergency.copernicus.eu/ghs_buS2023.php) for 2020. This criterion was chosen to restrict the number of observations used for modelling in land-areas with very limited human occupation such as the Sahara desert. Historical analysis shows that, between 1975 and 2020, a negligible amount of built-up development occurred at places that were more than 5km away from a grid cell that had some built-up land in 1975. We therefore think that this selection for optimization does not negatively affect modelling outcomes by cutting out plausible locations for built-up development. As an example, the grid cells included in the compacted domain (1) and the unselected cells in the tiled raster domain (0) are shown for Africa in Figure 1.
+
+_Figure 1 Result of selecting the compacted domain in Africa based on the criteria outlined in this section_
+![image](https://github.com/user-attachments/assets/f3dbff89-1465-413a-bdb2-ff37403ef7b7)
 
 ## Internally used boundaries
 
