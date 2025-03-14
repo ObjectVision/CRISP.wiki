@@ -20,10 +20,16 @@ The resulting selection of grid cells that are included in the modelling are cal
 
 The boundaries-based criterion ensures that grid cells are not somehow included if they are not covered in the exogenous regional projections for built-up and population. We exclude grid cells permanently covered water and ice as sustained built-up development is highly unlikely in such locations (thus we are not taking into account efforts to reclaim land from water). Finally, we exclude all grid cells that are more than 5km away from any known built-up development estmated by [GHSL built-up](https://human-settlement.emergency.copernicus.eu/ghs_buS2023.php) for 2020. This criterion was chosen to restrict the number of observations used for modelling in land-areas with very limited human occupation such as the Sahara desert. Historical analysis shows that, between 1975 and 2020, a negligible amount of built-up development occurred at places that were more than 5km away from a grid cell that had some built-up land in 1975. We therefore think that this selection for optimization does not negatively affect modelling outcomes by cutting out plausible locations for built-up development. As an example, the grid cells included in the compacted domain (1) and the unselected cells in the tiled raster domain (0) are shown for Africa in Figure 1.
 
-_Figure 1 Result of selecting the compacted domain in Africa based on the criteria outlined in this section_
+_Figure 1 Result of selecting the compacted domain in Africa, based on the criteria outlined in this section_
 ![image](https://github.com/user-attachments/assets/f3dbff89-1465-413a-bdb2-ff37403ef7b7)
 
 ## Internally used boundaries
+The model uses a set of internal boundaries that represent continents, countries and regions within countries. These internal boundaries represent the best set of boundaries available for our modelling purposes, but do not represent a position on existing border conflicts or contested areas. All internal boundaries derive from the so-called functional areas as explained in the section that describes how we [[define subnational regions for projections]]. The countries and continents we use are recreated by the dissolving (or [union](https://geodms.nl/docs/bg_union_polygon.html)) of functional areas to larger landmasses.
+Many of the choices in the model's internal boundary system cascade from choices made in the functional area creation process. The source of all country borders is the [GADM](https://gadm.org/) database. However, these borders have been adapted by JRC's GHSL team, essentially moving country boundaries 3km into seas and oceans where possible. This has the advantage that e.g. outcrop raster cells are always included within country borders. Another important change is that, for modelling purposes, the Russian federation has been split into a European and Asian part named ARUS and ERUS. This has been necessary because the functional area definitions depend on continental OpenStreetMap (OSM) network databases. In those OSM databases, Russia is also split into a European and Asian part. The model inherited this separation, so that Russia is split into two 'countries' that are on different continents. Figure 2 shows the current representation of continents in the model, highlighting Europe.
+
+_Figure 2 Continents as they are currently defined in the CRISP model_
+
+
 
 
 
