@@ -31,7 +31,7 @@ The 2BURP model can be used to disaggregate built-up area and population project
 
 ![image](https://github.com/user-attachments/assets/7c76bd4c-b8a9-4f09-82c5-da14757038fd)
 
-2. Generate pre-processed data in `/SourceData/MakeUnlinkedData/CreateFiles`. The MakeUnlinkedData location manages buttons by which pre-processed data can be created or recreated. The CreateFiles container shows all buttons for which pre-processed data can be generated, given prior dependencies. To generate the requisite pre-processed data, double click any items that are available in the CreateFiles container. When all items are ready (the screen will show 'True' for every parameter), reload the configuration (alt + r)
+2. Generate pre-processed data in `/SourceData/MakeUnlinkedData/CreateFiles`. The MakeUnlinkedData location manages buttons by which pre-processed data can be created or recreated (see [[prior variable preparation]]). The CreateFiles container shows all buttons for which pre-processed data can be generated, given prior dependencies. To generate the requisite pre-processed data, double click any items that are available in the CreateFiles container. When all items are ready (the screen will show 'True' for every parameter), reload the configuration (alt + r)
 
 ![image](https://github.com/user-attachments/assets/eec86bae-e313-4df1-8ab3-8c9c2523b5fd)
 
