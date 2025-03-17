@@ -1,7 +1,7 @@
 - [[About the model|Home]]
 - [[Model mechanics]]
   - [[Geography]]
-  - [[Define subnational units for projections]]
+      - [[Define subnational units for projections]]
   - [[Calibration]]
       - [[Prior variable preparation]]
       - [[Dynamic variable computation]]
