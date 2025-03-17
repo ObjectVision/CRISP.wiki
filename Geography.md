@@ -32,7 +32,7 @@ _Figure 2 Continents as they are currently defined in the CRISP model_
 ![image](https://github.com/user-attachments/assets/9f569ab6-b465-4041-80d1-8dd3be7c6458)
 
 ## Neighbourhood definition
-Grid neigbourhood definitions are typically defined in GeoDMS through kernel matrices (ie `/geography/Distmatrices/Impl/pot40km/potRange') and then used in functions applying [convolution](https://www.geodms.nl/docs/convolution.html) such as `potential()`. Many of the neighbourhood operations in the model at hand are a break from this practice. We not often define a distance matrix, which is a [combination](https://geodms.nl/docs/combine.html) of the compacted domain and a distance-based kernel. Using this approach reduces memory requirements especially in cases in which a study area spans parts of the Western and Eastern hemispheres, e.g. Oceania and Asia. This general modelling improvement is discussed in more detail in https://github.com/ObjectVision/2BURP/issues/44.
+Grid neigbourhood definitions are typically defined in GeoDMS through kernel matrices (ie `/geography/Distmatrices/Impl/pot40km/potRange`) and then used in functions applying [convolution](https://www.geodms.nl/docs/convolution.html) such as `potential()`. Many of the neighbourhood operations in the model at hand are a break from this practice. We not often define a distance matrix, which is a [combination](https://geodms.nl/docs/combine.html) of the compacted domain and a distance-based kernel. Using this approach reduces memory requirements especially in cases in which a study area spans parts of the Western and Eastern hemispheres, e.g. Oceania and Asia. This general modelling improvement is discussed in more detail in https://github.com/ObjectVision/2BURP/issues/44.
 
 
 
