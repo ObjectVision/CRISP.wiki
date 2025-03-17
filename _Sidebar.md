@@ -4,6 +4,7 @@
   - [[Define subnational units for projections]]
   - [[Calibration]]
       - [[Prior variable preparation]]
+      - [[Dynamic variable computation]]
   - [[Built-up allocation]]
       - [[Dynamic expected top‐ups]]
   - [[Population allocation]]
