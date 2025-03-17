@@ -17,6 +17,21 @@ There are a number of refinements regarding the degree of urbanisation calculati
 * the template currently takes residential and total built-up land as separate inputs. It needs to be verified whether this discernment is really necessary and effective in the applied template; presumably, only total built-up land is necessary.
 
 ## Distance to settlements
+Distance to cities, and distance to villages, towns or cities, are included in the calibrated model describing locational suitability. These depend on the results of the degrees of urbanisation template described above. Here,
+* a city is a contiguous cluster of grid cells with a sufficiently high population density (1,500 inhabitants / sq km) and at least 50,000 inhabitants in the cluster;
+* a town is a cluster of grid cells with at least 300 people per square kilometer, but at least 5,000 inhabitants and less than 50,000 inhabitants; and
+* a village is a cluster of cells with at least 300 people per square kilometer, and at least 500 inhabitants but less than 5,000 inhabitants.
 
+Two approaches have been developed to compute these weighted costs. The currently implemented version creates an explicit network that connects every grid cell to its 8 neighbours. GeoDMS's `impedance_table()` function is subsequently used to get a cost estimate to reach the closest set of destination points, if any destination is within cutoff distance. 
 
+The used network definition is given in `/Preprocessing/Calculate_GridDistances/Network` . Results with historical settlements can be found in `/Preprocessing/GridDistances/[Y____]/get_Grid_Costs_netw`
+
+An alternative specification has been developed as well, which depends on grid-based distance search instead. To do this, an extended version of the griddistance operator has been implemented in GeoDMS. This version:
+- Takes into account the latitude-specific aspect ratio of lat-long rasters.
+- Allows the specification of a maximum impedance to prevent calculating more than necessary.
+- Allows for the use of zones and a zonal boundary impedance specification.
+
+This operator requires that the model's geographic coordinates system allows that the modelling grid is easily warped to an equidistant projection type (such as Mercator). The model currently runs in Mollweide, for which grids are not easily warped to an equidistant equivalent. The use of this operator has therefore been discontinued. In case of interest, the implementation is still present in older model versions. See the item: `costsgrid_zonal_untiled_maximp_latitude_specific` in the GridDists.dms file from Spring - Summer 2024.
+
+## Neighbourhood population
 
