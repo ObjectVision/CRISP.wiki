@@ -30,17 +30,6 @@ Distance to major roads: roads from the GRIP4 database. Road classes 1, 2, and 3
 
 For the composition of suitability factors related to accessibility to existing and future settlements, it has been decided not to depend too much on data describing existing transport infrastructure. Instead we rely on abstract travel costs that are computed as the weighted cost-distance to a specific destination. In case of a flat domestic plain, these costs are roughly equivalent to Euclidean distance. Weights are applied to overcome slopes, waterbodies, high elevations and national boundaries, with the value of weights inspired by the JRC's [global accessibility map](https://forobs.jrc.ec.europa.eu/gam/sources). 
 
-Two approaches have been developed to compute these weighted costs. The currently implemented version creates an explicit network that connects every grid cell to its 8 neighbours. GeoDMS's `impedance_table()` function is subsequently used to get a cost estimate to reach the closest set of destination points, if any destination is within cutoff distance. 
-
-The used network definition is given in `/Preprocessing/Calculate_GridDistances/Network` . Results with historical settlements can be found in `/Preprocessing/GridDistances/[Y____]/get_Grid_Costs_netw`
-
-An alternative specification has been developed as well, which depends on grid-based distance search instead. To do this, an extended version of the griddistance operator has been implemented in GeoDMS. This version:
-- Takes into account the latitude-specific aspect ratio of lat-long rasters.
-- Allows the specification of a maximum impedance to prevent calculating more than necessary.
-- Allows for the use of zones and a zonal boundary impedance specification.
-
-This operator requires that the model's geographic coordinates system allows that the modelling grid is easily warped to an equidistant projection type (such as Mercator). The model currently runs in Mollweide, for which grids are not easily warped to an equidistant equivalent. The use of this operator has therefore been discontinued. In case of interest, the implementation is still present in older model versions. See the item: `costsgrid_zonal_untiled_maximp_latitude_specific` in the GridDists.dms file from Spring - Summer 2024.
-
 ## Pointers for calibration file generation
 Calibration is typically based in separate files with observed data for a specific geography. In these files, every row represents a grid cell in the CompactedDomain. Every column represents a variable. These calibration files can be generated as .csv files with dedicated operations available within the model configuration. The procedures to do so are available in: `/Analysis/Calibration`
 
