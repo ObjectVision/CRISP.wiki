@@ -4,7 +4,7 @@ All data are collected in csv files internally within the modelling framework (t
 * static calibration factors, which are generally provided by other institutes or researchers, and loaded as exogenous datasources; and 
 * dynamic calibration factors, which are calculated on-the-fly in the modelling framework.
 
-Some variables require pre-processing; these are described in the subsection on [[prior variable preparation]]. 
+Some variables require pre-processing; these are described in the subsection on [[prior variable preparation]]. Other variables depend on iterative model results, and are therefore computed on-the-fly. These are treated in the section on [[dynamic variable computation]].
 
 ## Static calibration factors
 - BU_RES_2000: Built-up area per cell in the year 2000
