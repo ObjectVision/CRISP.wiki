@@ -33,5 +33,3 @@ An alternative specification has been developed as well, which depends on grid-b
 
 This operator requires that the model's geographic coordinates system allows that the modelling grid is easily warped to an equidistant projection type (such as Mercator). The model currently runs in Mollweide, for which grids are not easily warped to an equidistant equivalent. The use of this operator has therefore been discontinued. In case of interest, the implementation is still present in older model versions. See the item: `costsgrid_zonal_untiled_maximp_latitude_specific` in the GridDists.dms file from Spring - Summer 2024.
 
-## Neighbourhood population
-
