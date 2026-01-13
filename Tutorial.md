@@ -16,7 +16,7 @@ Or use a Git browser such as TortoiseGit and clone the repository using the same
 Or download the project in a .zip from [here](https://github.com/ObjectVision/2BURP/archive/refs/heads/main.zip).
 
 ### Source Data
-The required geographic source data can be downloaded from [here](https://surfdrive.surf.nl/files/index.php/s/iQSBGXG74zML490).
+The required geographic source data can be downloaded from [here](https://cjacobscrisioni.stack.storage/s/n2RRUGMpQQkR9FMx).
 
 # Model Configuration
 Several settings are available in the `/ModelParameters`, such as the study area. The model is usually run per continent, which can be chosen in the `StudyArea_manually` parameter.  
