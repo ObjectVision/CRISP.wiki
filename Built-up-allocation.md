@@ -84,7 +84,7 @@ The final proxy by which additional built-up area is downscaled is then finally 
 _Figure 6 Distribution of the proxy variable used for downscaling built-up in Nicaragua_
 ![image](https://github.com/user-attachments/assets/ab5ae9b1-05ef-4fb2-a940-94dc744dd164)
 
->Note: in the reference application, a dynamic version of the Expected Top-ups is being utilized. This entails a modified version of the empirically obtained ET values in which these values respond to the amount of space in a functional area that is still available for built-up development. Effectively, this modification causes that ETs on the right-hand side (and subsequently built-up densities) increase somewhat where space for development is limited. This is explained further in the section [[Dynamic Expected Top-ups]]
+>Note: in the reference application, a dynamic version of the Expected Top-ups is being utilized. This entails a modified version of the empirically obtained ET values in which these values respond to the amount of space in a functional area that is still available for built-up development. Effectively, this modification causes that ETs on the right-hand side (and subsequently built-up densities) increase somewhat where space for development is limited. This is explained further in the section [[Dynamic expected top‐ups]]
 
 ### Allocation procedure
 The final probability for built-up area is subsequently used as a proxy to disperse the remaining regional claims. The regional claim is subsequently mapped dasymetrically using a weighted `scalesum()` operation in `/Analysis/Future/Allocate_Builtup/[YEAR]/NewState/new_BuiltUp_area_raw`. The result of this downscaling is shown graphically and geographically in Figure 7 for the case of Nicaragua.
